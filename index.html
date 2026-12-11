@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>สื่อสอน ม.2: ความเท่ากันทุกประการ</title>
+  <style>
+    :root {
+      --navy: #1e3a5f;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Thai", "Tahoma", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand small {
+      font-weight: 400;
+      opacity: 0.85;
+      font-size: 0.85rem;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .tab-btn {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,0.24); }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--navy);
+      border-color: #fff;
+    }
+    .sound-btn {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      min-height: 40px;
+    }
+    main {
+      flex: 1;
+      padding: 14px 18px;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .panel { display: none; flex: 1; flex-direction: column; gap: 14px; }
+    .panel.active { display: flex; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: 0 1px 4px rgba(15,23,42,0.06);
+    }
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .title-row h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--navy);
+    }
+    .badge {
+      background: var(--blue-soft);
+      color: var(--blue);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 2px solid var(--border);
+    }
+    .btn-outline.active-choice {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+      flex: 1;
+    }
+    @media (max-width: 900px) {
+      .split-grid { grid-template-columns: 1fr; }
+    }
+
+    .stage-box {
+      background: #f8fafc;
+      border: 2px dashed #94a3b8;
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      min-height: 390px;
+      touch-action: none;
+    }
+    .stage-box svg {
+      width: 100%;
+      height: 100%;
+      min-height: 390px;
+      display: block;
+    }
+    .controls-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tip-box {
+      background: var(--amber-soft);
+      border-left: 5px solid var(--amber);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      line-height: 1.55;
+    }
+    .summary-box {
+      background: var(--green-soft);
+      border-left: 5px solid var(--green);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+    .control-group {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .control-group label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 32px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Intro Slides */
+    .intro-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 800px) { .intro-cards { grid-template-columns: 1fr; } }
+    .intro-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .intro-card h3 { margin: 0; font-size: 1.15rem; color: var(--navy); }
+    .answer-pill {
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: none;
+    }
+    .answer-pill.show { display: inline-block; }
+    .ans-yes { background: var(--green-soft); color: var(--green); border: 2px solid var(--green); }
+    .ans-no { background: var(--red-soft); color: var(--red); border: 2px solid var(--red); }
+
+    /* Exercise 1 & 2 */
+    .ex-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .fill-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 700px) { .fill-grid { grid-template-columns: 1fr; } }
+    .fill-item {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      min-height: 48px;
+    }
+    .fill-item:hover { border-color: var(--blue); }
+    .fill-blank {
+      min-width: 90px;
+      text-align: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: var(--muted);
+    }
+    .fill-blank.revealed {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--green);
+    }
+
+    /* Corresponding colors */
+    .c1 { color: #dc2626; font-weight: 800; }
+    .c2 { color: #2563eb; font-weight: 800; }
+    .c3 { color: #16a34a; font-weight: 800; }
+    .draggable { cursor: grab; }
+    .draggable:active { cursor: grabbing; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>📐 ความเท่ากันทุกประการ (ม.2)</span>
+      <small>โรงเรียนบ้านหนองไหล (พุธเพิ่มวัฒนราษฎร์)</small>
+    </div>
+    <nav class="nav-tabs" id="navTabs">
+      <button class="tab-btn active" data-tab="intro">1. เกริ่นนำ</button>
+      <button class="tab-btn" data-tab="line">2. เส้นตรง (1.1)</button>
+      <button class="tab-btn" data-tab="angle">3. มุม (1.2)</button>
+      <button class="tab-btn" data-tab="ex1">4. แบบฝึกหัด 1</button>
+      <button class="tab-btn" data-tab="tri">5. สามเหลี่ยม (1.3)</button>
+      <button class="tab-btn" data-tab="ex2">6. แบบฝึกหัด 2</button>
+      <button class="tab-btn" data-tab="summary">7. สรุป</button>
+    </nav>
+    <button class="sound-btn" id="soundToggle" type="button">🔊 เสียง: เปิด</button>
+  </header>
+
+  <main>
+    <!-- TAB 1: INTRO -->
+    <section class="panel active" id="tab-intro">
+      <div class="card">
+        <div class="title-row">
+          <h2>ขั้นนำ: รูป 2 รูป "เท่ากันทุกประการ" ดูยังไง?</h2>
+          <span class="badge">เวลา 3 นาที | ดูภาพบนจอ TV</span>
+        </div>
+        <p style="margin:0 0 14px; font-size:1.05rem;">ลองชวนเพื่อนข้างๆ คิดดูว่า ถ้าเราหยิบรูปทางขวาไป <b>วางทับ</b> บนรูปทางซ้าย มันจะทับกันได้สนิทพอดีไหม?</p>
+        <div class="intro-cards">
+          <div class="intro-card">
+            <h3>คู่ที่ 1: แผ่นกระเบื้อง 2 แผ่น</h3>
+            <svg width="340" height="170" viewBox="0 0 340 170">
+              <rect x="40" y="30" width="95" height="110" rx="10" fill="#dbeafe" stroke="#1e3a5f" stroke-width="3"/>
+              <text x="87" y="92" text-anchor="middle" font-size="22" font-weight="bold" fill="#1e3a5f">A</text>
+              <g id="introCardB" style="transition: transform 0.7s ease;">
+                <rect x="200" y="30" width="95" height="110" rx="10" fill="rgba(251,191,36,0.65)" stroke="#b45309" stroke-width="3"/>
+                <text x="247" y="92" text-anchor="middle" font-size="22" font-weight="bold" fill="#78350f">B</text>
+              </g>
+            </svg>
+            <div class="btn-row">
+              <button class="btn btn-primary" type="button" onclick="toggleIntroSlide(1)">ลองวาง B ทับ A</button>
+              <button class="btn btn-outline" type="button" onclick="resetIntroSlide(1)">วางแยกกัน</button>
+            </div>
+            <div class="answer-pill ans-yes" id="introAns1">ทับกันสนิทพอดี! → เท่ากันทุกประการ (A ≅ B)</div>
+          </div>
+
+          <div class="intro-card">
+            <h3>คู่ที่ 2: วงกลม 2 วง</h3>
+            <svg width="340" height="170" viewBox="0 0 340 170">
+              <circle cx="90" cy="85" r="55" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+              <text x="90" y="92" text-anchor="middle" font-size="22" font-weight="bold" fill="#15803d">C</text>
+              <g id="introCardD" style="transition: transform 0.7s ease;">
+                <circle cx="245" cy="85" r="35" fill="rgba(248,113,113,0.7)" stroke="#b91c1c" stroke-width="3"/>
+                <text x="245" y="92" text-anchor="middle" font-size="20" font-weight="bold" fill="#7f1d1d">D</text>
+              </g>
+            </svg>
+            <div class="btn-row">
+              <button class="btn btn-primary" type="button" onclick="toggleIntroSlide(2)">ลองวาง D ทับ C</button>
+              <button class="btn btn-outline" type="button" onclick="resetIntroSlide(2)">วางแยกกัน</button>
+            </div>
+            <div class="answer-pill ans-no" id="introAns2">เหลือขอบไม่พอดี → ไม่เท่ากันทุกประการ</div>
+          </div>
+        </div>
+        <div class="summary-box" style="margin-top:14px;">
+          <b>จำง่ายๆ:</b> รูปเรขาคณิต 2 รูป <b>เท่ากันทุกประการ (ใช้สัญลักษณ์ ≅)</b> ก็ต่อเมื่อนำมาวางซ้อนทับกันได้ <b>สนิทพอดี</b>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 1.1 LINE SEGMENTS -->
+    <section class="panel" id="tab-line">
+      <div class="card" style="flex:1; display:flex; flex-direction:column;">
+        <div class="title-row">
+          <h2>1.1 ความเท่ากันทุกประการของส่วนของเส้นตรง</h2>
+          <span class="badge">เวลา 10 นาที | ลองลากและหมุนทาบกันบนจอ</span>
+        </div>
+        <div class="split-grid">
+          <div class="stage-box" id="lineStageBox">
+            <svg id="lineSvg" viewBox="0 0 700 400">
+              <!-- Target AB -->
+              <g id="lineAB">
+                <line x1="120" y1="200" x2="320" y2="200" stroke="#1e3a5f" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="120" cy="200" r="6" fill="#1e3a5f"/>
+                <circle cx="320" cy="200" r="6" fill="#1e3a5f"/>
+                <text x="110" y="182" font-size="20" font-weight="bold" fill="#1e3a5f">A</text>
+                <text x="315" y="182" font-size="20" font-weight="bold" fill="#1e3a5f">B</text>
+              </g>
+              <!-- Draggable CD (same length 200) -->
+              <g id="lineCD" class="draggable" transform="translate(470, 140) rotate(-35)">
+                <line x1="-100" y1="0" x2="100" y2="0" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="-100" cy="0" r="7" fill="#dc2626"/>
+                <circle cx="100" cy="0" r="7" fill="#dc2626"/>
+                <rect x="-110" y="-28" width="220" height="56" fill="transparent"/>
+                <text x="-105" y="-14" font-size="20" font-weight="bold" fill="#dc2626">C</text>
+                <text x="95" y="-14" font-size="20" font-weight="bold" fill="#dc2626">D</text>
+              </g>
+              <!-- Draggable EF (shorter 140) -->
+              <g id="lineEF" class="draggable" transform="translate(490, 290) rotate(25)">
+                <line x1="-70" y1="0" x2="70" y2="0" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="-70" cy="0" r="7" fill="#0284c7"/>
+                <circle cx="70" cy="0" r="7" fill="#0284c7"/>
+                <rect x="-80" y="-28" width="160" height="56" fill="transparent"/>
+                <text x="-75" y="-14" font-size="20" font-weight="bold" fill="#0284c7">E</text>
+                <text x="65" y="-14" font-size="20" font-weight="bold" fill="#0284c7">F</text>
+              </g>
+            </svg>
+          </div>
+          <div class="controls-col">
+            <div class="tip-box">
+              <b>วิธีลองทำ:</b><br>
+              1) ใช้นิ้วลากเส้น <b>CD (สีแดง)</b> หรือ <b>EF (สีฟ้า)</b> มาวางใกล้เส้น AB<br>
+              2) เลือกเส้นที่ต้องการแล้วเลื่อนแถบหมุนด้านล่าง เพื่อดูว่าเส้นไหนทับ AB ได้สนิทพอดี
+            </div>
+            <div class="control-group">
+              <label>เลือกเส้นที่จะหมุน:</label>
+              <div class="btn-row">
+                <button class="btn btn-outline active-choice" id="selLineCD" type="button" onclick="selectLine('CD')">เส้น CD (สีแดง)</button>
+                <button class="btn btn-outline" id="selLineEF" type="button" onclick="selectLine('EF')">เส้น EF (สีฟ้า)</button>
+              </div>
+              <label for="lineRotSlider">หมุนเส้น: <span id="lineRotVal">-35°</span></label>
+              <input type="range" id="lineRotSlider" min="-180" max="180" value="-35">
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-green" type="button" onclick="snapSelectedLine()">ลองวางทาบเส้นที่เลือก</button>
+              <button class="btn btn-outline" type="button" onclick="resetLines()">รีเซ็ต</button>
+            </div>
+            <button class="btn btn-outline" type="button" onclick="toggleSummary('sum11', this)">ดูข้อสรุป 1.1</button>
+            <div class="summary-box" id="sum11" style="display:none;">
+              <b>สรุป 1.1:</b> ส่วนของเส้นตรง 2 เส้นเท่ากันทุกประการ ก็ต่อเมื่อ <b>มีความยาวเท่ากัน</b> (AB ≅ CD)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 1.2 ANGLES -->
+    <section class="panel" id="tab-angle">
+      <div class="card" style="flex:1; display:flex; flex-direction:column;">
+        <div class="title-row">
+          <h2>1.2 ความเท่ากันทุกประการของมุม</h2>
+          <span class="badge">เวลา 10 นาที | ลองทาบมุมที่แขนยาวไม่เท่ากัน</span>
+        </div>
+        <div class="split-grid">
+          <div class="stage-box" id="angleStageBox">
+            <svg id="angleSvg" viewBox="0 0 700 400">
+              <!-- Target Angle ABC (50 deg, arms 170) -->
+              <g id="angleABC" transform="translate(120, 260)">
+                <path d="M 0,0 L 55,0 A 55,55 0 0,0 35.3,-42.1 Z" fill="rgba(250,204,21,0.5)"/>
+                <line x1="0" y1="0" x2="175" y2="0" stroke="#1e3a5f" stroke-width="4" stroke-linecap="round"/>
+                <line x1="0" y1="0" x2="112" y2="-134" stroke="#1e3a5f" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="0" cy="0" r="6" fill="#1e3a5f"/>
+                <text x="-22" y="8" font-size="20" font-weight="bold" fill="#1e3a5f">B</text>
+                <text x="180" y="6" font-size="20" font-weight="bold" fill="#1e3a5f">C</text>
+                <text x="116" y="-140" font-size="20" font-weight="bold" fill="#1e3a5f">A</text>
+                <text x="58" y="-12" font-size="16" font-weight="bold" fill="#1e3a5f">50°</text>
+              </g>
+              <!-- Draggable Angle DEF (50 deg, different arm lengths 115 and 215!) -->
+              <g id="angleDEF" class="draggable" transform="translate(460, 250) rotate(25)">
+                <path d="M 0,0 L 55,0 A 55,55 0 0,0 35.3,-42.1 Z" fill="rgba(239,68,68,0.3)"/>
+                <line x1="0" y1="0" x2="215" y2="0" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+                <line x1="0" y1="0" x2="74" y2="-88" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="0" cy="0" r="8" fill="#dc2626"/>
+                <rect x="-30" y="-110" width="250" height="140" fill="transparent"/>
+                <text x="-22" y="8" font-size="20" font-weight="bold" fill="#dc2626">E</text>
+                <text x="220" y="6" font-size="20" font-weight="bold" fill="#dc2626">F</text>
+                <text x="78" y="-94" font-size="20" font-weight="bold" fill="#dc2626">D</text>
+              </g>
+            </svg>
+          </div>
+          <div class="controls-col">
+            <div class="tip-box">
+              <b>ชวนสังเกต:</b> มุม DEF มีแขน ED สั้นกว่า และแขน EF ยาวกว่ามุม ABC<br>
+              ลองลากจุดยอด <b>E</b> ไปทับจุด <b>B</b> แล้วหมุนมุมดูว่ามันกางทับแนวเดียวกันสนิทไหม?
+            </div>
+            <div class="control-group">
+              <label for="angleRotSlider">หมุนมุม DEF: <span id="angleRotVal">25°</span></label>
+              <input type="range" id="angleRotSlider" min="-180" max="180" value="25">
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-green" type="button" onclick="snapAngleDEF()">ลองวางทาบมุม DEF</button>
+              <button class="btn btn-outline" type="button" onclick="resetAngle()">รีเซ็ต</button>
+            </div>
+            <button class="btn btn-outline" type="button" onclick="toggleSummary('sum12', this)">ดูข้อสรุป 1.2</button>
+            <div class="summary-box" id="sum12" style="display:none;">
+              <b>สรุป 1.2:</b> มุม 2 มุมเท่ากันทุกประการ ก็ต่อเมื่อ <b>มีขนาดของมุมเท่ากัน</b> (แขนยาวไม่เท่ากันไม่เป็นไร!)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: EXERCISE 1 -->
+    <section class="panel" id="tab-ex1">
+      <div class="card" style="flex:1; display:flex; flex-direction:column;">
+        <div class="title-row">
+          <h2>แบบฝึกหัดที่ 1 (หน้า 57–58)</h2>
+          <span class="badge">เวลา 10 นาที | ตรวจคำตอบร่วมกัน</span>
+        </div>
+        <div class="ex-pills" id="ex1Pills"></div>
+        <div class="split-grid">
+          <div class="stage-box" style="display:flex; align-items:center; justify-content:center;">
+            <svg id="ex1Svg" viewBox="0 0 640 360"></svg>
+          </div>
+          <div class="controls-col">
+            <div class="card" style="background:#f8fafc;">
+              <h3 id="ex1Title" style="margin:0 0 8px; color:var(--navy);">ข้อ 1</h3>
+              <p id="ex1Desc" style="margin:0 0 12px; font-size:1rem; line-height:1.5;"></p>
+              <div class="btn-row" id="ex1AnimRow" style="margin-bottom:12px;"></div>
+              <button class="btn btn-primary" type="button" onclick="toggleEx1Ans()">ตรวจคำตอบ</button>
+              <div id="ex1AnsBox" class="answer-pill" style="margin-top:12px; width:100%; text-align:center;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 1.3 TRIANGLES & CORRESPONDING -->
+    <section class="panel" id="tab-tri">
+      <div class="card" style="flex:1; display:flex; flex-direction:column;">
+        <div class="title-row">
+          <h2>1.3 ความเท่ากันทุกประการของรูปสามเหลี่ยม</h2>
+          <div class="btn-row">
+            <button class="btn btn-outline active-choice" id="btnTriMode1" type="button" onclick="setTriMode(1)">โหมด 1: ทาบแผ่นใสสามเหลี่ยม</button>
+            <button class="btn btn-outline" id="btnTriMode2" type="button" onclick="setTriMode(2)">โหมด 2: อ่านชื่อ & คู่สมนัย (หน้า 60)</button>
+          </div>
+        </div>
+
+        <!-- Mode 1: Overlap Triangles -->
+        <div id="triMode1" class="split-grid">
+          <div class="stage-box" id="triStageBox">
+            <svg id="triSvg" viewBox="0 0 700 400">
+              <!-- Target Triangle ABC -->
+              <g id="triABC" transform="translate(190, 220)">
+                <polygon points="-90,60 90,60 -20,-80" fill="rgba(217,119,6,0.22)" stroke="#1e3a5f" stroke-width="4" stroke-linejoin="round"/>
+                <text x="-112" y="75" font-size="20" font-weight="bold" fill="#1e3a5f">A</text>
+                <text x="98" y="75" font-size="20" font-weight="bold" fill="#1e3a5f">B</text>
+                <text x="-26" y="-92" font-size="20" font-weight="bold" fill="#1e3a5f">C</text>
+              </g>
+              <!-- Draggable Triangle XYZ -->
+              <g id="triXYZ" class="draggable" transform="translate(490, 210) rotate(25) scale(1, 1)">
+                <polygon points="-90,60 90,60 -20,-80" fill="rgba(37,99,235,0.25)" stroke="#2563eb" stroke-width="4" stroke-linejoin="round"/>
+                <text x="-112" y="75" font-size="20" font-weight="bold" fill="#2563eb">X</text>
+                <text x="98" y="75" font-size="20" font-weight="bold" fill="#2563eb">Y</text>
+                <text x="-26" y="-92" font-size="20" font-weight="bold" fill="#2563eb">Z</text>
+              </g>
+            </svg>
+          </div>
+          <div class="controls-col">
+            <div class="tip-box">
+              <b>สังเกต:</b> เมื่อนำส่วนของเส้นตรง 3 เส้นและมุม 3 มุมมาประกอบกัน จะได้รูปสามเหลี่ยม<br>
+              ลองลาก หมุน หรือกด <b>พลิกรูป</b> เพื่อทาบ ΔXYZ ลงบน ΔABC
+            </div>
+            <div class="control-group">
+              <label for="triRotSlider">หมุน ΔXYZ: <span id="triRotVal">25°</span></label>
+              <input type="range" id="triRotSlider" min="-180" max="180" value="25">
+              <div class="btn-row">
+                <button class="btn btn-amber" type="button" onclick="flipTri()">พลิกรูป (ซ้าย-ขวา)</button>
+                <button class="btn btn-green" type="button" onclick="snapTri()">ทาบลงบน ABC</button>
+                <button class="btn btn-outline" type="button" onclick="resetTri()">รีเซ็ต</button>
+              </div>
+            </div>
+            <button class="btn btn-outline" type="button" onclick="toggleSummary('sum13', this)">ดูข้อสรุป 1.3</button>
+            <div class="summary-box" id="sum13" style="display:none;">
+              <b>สรุป 1.3:</b> สามเหลี่ยม 2 รูปเท่ากันทุกประการ ก็ต่อเมื่อ <b>ด้านคู่ที่สมนัยกัน</b> และ <b>มุมคู่ที่สมนัยกัน</b> เท่ากันเป็นคู่ๆ
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode 2: Corresponding Pairs (Page 60) -->
+        <div id="triMode2" class="split-grid" style="display:none;">
+          <div class="stage-box" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px;">
+            <div style="font-size:1.8rem; font-weight:800; margin-bottom:8px; letter-spacing:1px;">
+              △<span id="lblA">A</span><span id="lblB">B</span><span id="lblC">C</span>
+              &nbsp;≅&nbsp;
+              △<span id="lblD">D</span><span id="lblE">E</span><span id="lblF">F</span>
+            </div>
+            <svg id="corrSvg" viewBox="0 0 660 310" style="min-height:290px;">
+              <!-- Left Triangle ABC -->
+              <polygon points="60,250 280,250 150,70" fill="rgba(148,163,184,0.18)" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+              <line id="sAB" x1="60" y1="250" x2="280" y2="250" stroke="#334155" stroke-width="5"/>
+              <line id="sBC" x1="280" y1="250" x2="150" y2="70" stroke="#334155" stroke-width="5"/>
+              <line id="sCA" x1="150" y1="70" x2="60" y2="250" stroke="#334155" stroke-width="5"/>
+              <circle id="ptA" cx="60" cy="250" r="10" fill="#94a3b8"/>
+              <circle id="ptB" cx="280" cy="250" r="10" fill="#94a3b8"/>
+              <circle id="ptC" cx="150" cy="70" r="10" fill="#94a3b8"/>
+              <text x="36" y="262" font-size="22" font-weight="bold" fill="#0f172a">A</text>
+              <text x="292" y="262" font-size="22" font-weight="bold" fill="#0f172a">B</text>
+              <text x="142" y="54" font-size="22" font-weight="bold" fill="#0f172a">C</text>
+
+              <!-- Right Triangle DEF (rotated like page 60) -->
+              <polygon points="380,120 550,60 600,260" fill="rgba(217,119,6,0.15)" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+              <line id="sDE" x1="380" y1="120" x2="550" y2="60" stroke="#334155" stroke-width="5"/>
+              <line id="sEF" x1="550" y1="60" x2="600" y2="260" stroke="#334155" stroke-width="5"/>
+              <line id="sFD" x1="600" y1="260" x2="380" y2="120" stroke="#334155" stroke-width="5"/>
+              <circle id="ptD" cx="380" cy="120" r="10" fill="#94a3b8"/>
+              <circle id="ptE" cx="550" cy="60" r="10" fill="#94a3b8"/>
+              <circle id="ptF" cx="600" cy="260" r="10" fill="#94a3b8"/>
+              <text x="356" y="126" font-size="22" font-weight="bold" fill="#0f172a">D</text>
+              <text x="556" y="52" font-size="22" font-weight="bold" fill="#0f172a">E</text>
+              <text x="610" y="272" font-size="22" font-weight="bold" fill="#0f172a">F</text>
+            </svg>
+          </div>
+          <div class="controls-col">
+            <div class="tip-box">
+              <b>ทริคจับคู่ตัวอักษร:</b> กดปุ่มทีละสีเพื่อดูว่ามุมไหนและด้านไหนสมนัยกัน โดยดูตามลำดับตัวอักษร!
+            </div>
+            <div class="btn-row">
+              <button class="btn" style="background:#dc2626; color:#fff;" type="button" onclick="highlightCorr(1)">คู่ที่ 1 (ตัวแรก: A ↔ D)</button>
+              <button class="btn" style="background:#2563eb; color:#fff;" type="button" onclick="highlightCorr(2)">คู่ที่ 2 (ตัวกลาง: B ↔ E)</button>
+              <button class="btn" style="background:#16a34a; color:#fff;" type="button" onclick="highlightCorr(3)">คู่ที่ 3 (ตัวท้าย: C ↔ F)</button>
+              <button class="btn btn-outline" type="button" onclick="highlightCorr(0)">แสดงทั้งหมด</button>
+            </div>
+            <div class="card" id="corrDetailBox" style="background:#f8fafc; font-size:1.05rem; line-height:1.7;">
+              กดปุ่มด้านบนเพื่อดูคู่ที่สมนัยกันทีละคู่
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: EXERCISE 2 -->
+    <section class="panel" id="tab-ex2">
+      <div class="card" style="flex:1; display:flex; flex-direction:column;">
+        <div class="title-row">
+          <h2>แบบฝึกหัดที่ 2 (หน้า 61)</h2>
+          <div class="btn-row">
+            <button class="btn btn-outline active-choice" id="btnEx2Q1" type="button" onclick="setEx2Q(1)">ข้อ 1 (△ABC ≅ △ZXY)</button>
+            <button class="btn btn-outline" id="btnEx2Q2" type="button" onclick="setEx2Q(2)">ข้อ 2 (△ABC ≅ △ABD)</button>
+          </div>
+        </div>
+        <div class="split-grid">
+          <div class="stage-box" style="display:flex; align-items:center; justify-content:center;">
+            <svg id="ex2Svg" viewBox="0 0 640 360"></svg>
+          </div>
+          <div class="controls-col">
+            <div class="btn-row">
+              <button class="btn btn-green" type="button" onclick="revealAllEx2(true)">ตรวจคำตอบทั้งหมด</button>
+              <button class="btn btn-outline" type="button" onclick="revealAllEx2(false)">ซ่อนคำตอบ</button>
+            </div>
+            <div class="fill-grid" id="ex2FillGrid"></div>
+            <div class="tip-box" id="ex2Tip"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: SUMMARY -->
+    <section class="panel" id="tab-summary">
+      <div class="card" style="flex:1;">
+        <div class="title-row">
+          <h2>สรุปบทเรียน & เตรียมพร้อมคาบหน้า</h2>
+          <span class="badge">เวลา 2 นาที</span>
+        </div>
+        <div class="intro-cards" style="margin-top:10px;">
+          <div class="card" style="background:#f8fafc;">
+            <h3 style="margin-top:0; color:var(--navy);">📌 สิ่งที่ได้เรียนวันนี้</h3>
+            <ul style="font-size:1.1rem; line-height:1.9; padding-left:22px; margin:0;">
+              <li><b>ความเท่ากันทุกประการ (≅):</b> วางซ้อนทับกันได้สนิทพอดี</li>
+              <li><b>ส่วนของเส้นตรง:</b> ยาวเท่ากัน → เท่ากันทุกประการ</li>
+              <li><b>มุม:</b> ขนาด (องศา) เท่ากัน → เท่ากันทุกประการ (ไม่สนความยาวแขน)</li>
+              <li><b>รูปสามเหลี่ยม:</b> ด้านสมนัยยาวเท่ากัน 3 คู่ และมุมสมนัยกางเท่ากัน 3 คู่</li>
+            </ul>
+          </div>
+          <div class="card" style="background:var(--blue-soft); border-color:var(--blue);">
+            <h3 style="margin-top:0; color:var(--blue);">🚀 คาบหน้าเรียนอะไร?</h3>
+            <p style="font-size:1.1rem; line-height:1.7;">
+              วันนี้เราใช้ <b>แผ่นใส</b> มาวางทับกันเพื่อพิสูจน์ว่าสามเหลี่ยมสองรูปเท่ากันทุกประการ...
+            </p>
+            <p style="font-size:1.15rem; font-weight:700; color:var(--navy); line-height:1.6;">
+              แต่ในคาบหน้า เราไม่ต้องตัดแผ่นใสมาทาบกันแล้วครับ! เราจะมี <u>ทฤษฎีบท</u> (เช่น ด.ม.ด., ม.ด.ม., ด.ด.ด.) มาช่วยเช็กแค่บางส่วนก็สรุปได้เลย
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // --- Audio helper (Web Audio API, 100% offline) ---
+    let soundEnabled = true;
+    let audioCtx = null;
+    function playTone(freq, dur) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+    document.getElementById("soundToggle").addEventListener("click", function () {
+      soundEnabled = !soundEnabled;
+      this.textContent = soundEnabled ? "🔊 เสียง: เปิด" : "🔇 เสียง: ปิด";
+    });
+
+    // --- Tab switching ---
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        playTone(520, 0.08);
+      });
+    });
+
+    // --- Intro Slides ---
+    function toggleIntroSlide(n) {
+      if (n === 1) {
+        document.getElementById("introCardB").setAttribute("transform", "translate(-160, 0)");
+        document.getElementById("introAns1").classList.add("show");
+        playTone(660, 0.14);
+      } else {
+        document.getElementById("introCardD").setAttribute("transform", "translate(-155, 0)");
+        document.getElementById("introAns2").classList.add("show");
+        playTone(330, 0.14);
+      }
+    }
+    function resetIntroSlide(n) {
+      if (n === 1) {
+        document.getElementById("introCardB").setAttribute("transform", "translate(0, 0)");
+        document.getElementById("introAns1").classList.remove("show");
+      } else {
+        document.getElementById("introCardD").setAttribute("transform", "translate(0, 0)");
+        document.getElementById("introAns2").classList.remove("show");
+      }
+    }
+
+    // --- Generic SVG Pointer Drag helper ---
+    function makeDraggable(svgEl, groupEl, getState, setState, onUpdate) {
+      let dragging = false, startPt = {x:0, y:0}, orig = {x:0, y:0};
+      function getSvgPoint(evt) {
+        const pt = svgEl.createSVGPoint();
+        pt.x = evt.clientX;
+        pt.y = evt.clientY;
+        return pt.matrixTransform(svgEl.getScreenCTM().inverse());
+      }
+      groupEl.addEventListener("pointerdown", e => {
+        dragging = true;
+        groupEl.setPointerCapture(e.pointerId);
+        startPt = getSvgPoint(e);
+        const st = getState();
+        orig = {x: st.x, y: st.y};
+      });
+      groupEl.addEventListener("pointermove", e => {
+        if (!dragging) return;
+        const p = getSvgPoint(e);
+        setState(orig.x + (p.x - startPt.x), orig.y + (p.y - startPt.y));
+        onUpdate();
+      });
+      groupEl.addEventListener("pointerup", () => { dragging = false; });
+      groupEl.addEventListener("pointercancel", () => { dragging = false; });
+    }
+
+    // --- 1.1 Line Segments ---
+    const lineState = {
+      selected: "CD",
+      CD: { x: 470, y: 140, rot: -35 },
+      EF: { x: 490, y: 290, rot: 25 }
+    };
+    const lineSvg = document.getElementById("lineSvg");
+    const lineCD = document.getElementById("lineCD");
+    const lineEF = document.getElementById("lineEF");
+    const lineRotSlider = document.getElementById("lineRotSlider");
+    const lineRotVal = document.getElementById("lineRotVal");
+
+    function renderLines() {
+      lineCD.setAttribute("transform", `translate(${lineState.CD.x}, ${lineState.CD.y}) rotate(${lineState.CD.rot})`);
+      lineEF.setAttribute("transform", `translate(${lineState.EF.x}, ${lineState.EF.y}) rotate(${lineState.EF.rot})`);
+      const cur = lineState[lineState.selected];
+      lineRotSlider.value = cur.rot;
+      lineRotVal.textContent = cur.rot + "°";
+    }
+    function selectLine(which) {
+      lineState.selected = which;
+      document.getElementById("selLineCD").classList.toggle("active-choice", which === "CD");
+      document.getElementById("selLineEF").classList.toggle("active-choice", which === "EF");
+      renderLines();
+    }
+    lineRotSlider.addEventListener("input", () => {
+      lineState[lineState.selected].rot = Number(lineRotSlider.value);
+      renderLines();
+    });
+    makeDraggable(lineSvg, lineCD, () => lineState.CD, (x,y) => { lineState.CD.x=x; lineState.CD.y=y; selectLine("CD"); }, renderLines);
+    makeDraggable(lineSvg, lineEF, () => lineState.EF, (x,y) => { lineState.EF.x=x; lineState.EF.y=y; selectLine("EF"); }, renderLines);
+    function toggleSummary(id, btn) {
+      const el = document.getElementById(id);
+      const shown = el.style.display !== "none";
+      el.style.display = shown ? "none" : "block";
+      btn.textContent = shown ? "ดูข้อสรุป " + id.replace("sum", "").replace(/(\d)(\d)/, "$1.$2") : "ซ่อนข้อสรุป";
+      if (!shown) playTone(660, 0.12);
+    }
+    function snapSelectedLine() {
+      if (lineState.selected === "CD") {
+        lineState.CD = { x: 220, y: 200, rot: 0 };
+        playTone(660, 0.15);
+      } else {
+        lineState.EF = { x: 220, y: 200, rot: 0 };
+        playTone(360, 0.15);
+      }
+      renderLines();
+    }
+    function resetLines() {
+      lineState.CD = { x: 470, y: 140, rot: -35 };
+      lineState.EF = { x: 490, y: 290, rot: 25 };
+      renderLines();
+    }
+
+    // --- 1.2 Angles ---
+    const angleState = { x: 460, y: 250, rot: 25 };
+    const angleSvg = document.getElementById("angleSvg");
+    const angleDEF = document.getElementById("angleDEF");
+    const angleRotSlider = document.getElementById("angleRotSlider");
+    const angleRotVal = document.getElementById("angleRotVal");
+    function renderAngle() {
+      angleDEF.setAttribute("transform", `translate(${angleState.x}, ${angleState.y}) rotate(${angleState.rot})`);
+      angleRotSlider.value = angleState.rot;
+      angleRotVal.textContent = angleState.rot + "°";
+    }
+    angleRotSlider.addEventListener("input", () => {
+      angleState.rot = Number(angleRotSlider.value);
+      renderAngle();
+    });
+    makeDraggable(angleSvg, angleDEF, () => angleState, (x,y) => { angleState.x=x; angleState.y=y; }, renderAngle);
+    function snapAngleDEF() {
+      angleState.x = 120; angleState.y = 260; angleState.rot = 0;
+      renderAngle();
+      playTone(660, 0.15);
+    }
+    function resetAngle() {
+      angleState.x = 460; angleState.y = 250; angleState.rot = 25;
+      renderAngle();
+    }
+
+    // --- Exercise 1 (Items 1-8) ---
+    const ex1Data = [
+      {
+        id: 1, title: "ข้อ 1: รูปตัว L (A และ B)",
+        desc: "รูป A และรูป B มีขนาดด้านเท่ากัน แต่หมุนวางคนละทิศ",
+        ans: "เท่ากันทุกประการ", ok: true, canAnim: "หมุน A ทับ B",
+        draw: () => `
+          <g id="ex1L_A" style="transition:transform 0.7s ease">
+            <path d="M 110,80 L 160,80 L 160,210 L 240,210 L 240,260 L 110,260 Z" fill="#fde68a" stroke="#1e3a5f" stroke-width="3"/>
+            <text x="135" y="238" font-size="22" font-weight="bold" fill="#1e3a5f">A</text>
+          </g>
+          <g>
+            <path d="M 380,80 L 510,80 L 510,260 L 460,260 L 460,130 L 380,130 Z" fill="rgba(147,197,253,0.65)" stroke="#1e3a5f" stroke-width="3"/>
+            <text x="485" y="130" font-size="22" font-weight="bold" fill="#1e3a5f">B</text>
+          </g>`,
+        anim: () => {
+          const el = document.getElementById("ex1L_A");
+          el.setAttribute("transform", "translate(270, 0) rotate(180 175 170)");
+        }
+      },
+      {
+        id: 2, title: "ข้อ 2: รูปห้าเหลี่ยม C และรูปหกเหลี่ยม D",
+        desc: "จำนวนด้านและจำนวนมุมไม่เท่ากัน (5 เหลี่ยม vs 6 เหลี่ยม)",
+        ans: "ไม่เท่ากันทุกประการ", ok: false,
+        draw: () => `
+          <polygon points="170,80 250,140 220,240 120,240 90,140" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>
+          <text x="170" y="175" text-anchor="middle" font-size="24" font-weight="bold" fill="#15803d">C</text>
+          <polygon points="410,90 500,90 545,165 500,240 410,240 365,165" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>
+          <text x="455" y="175" text-anchor="middle" font-size="24" font-weight="bold" fill="#15803d">D</text>`
+      },
+      {
+        id: 3, title: "ข้อ 3: วงกลม E และวงกลม F",
+        desc: "รูปร่างเหมือนกัน แต่รัศมีต่างกัน (วงเล็ก vs วงใหญ่)",
+        ans: "ไม่เท่ากันทุกประการ", ok: false,
+        draw: () => `
+          <circle cx="160" cy="180" r="55" fill="#bae6fd" stroke="#0369a1" stroke-width="3"/>
+          <text x="160" y="188" text-anchor="middle" font-size="24" font-weight="bold" fill="#0369a1">E</text>
+          <circle cx="430" cy="180" r="105" fill="#bae6fd" stroke="#0369a1" stroke-width="3"/>
+          <text x="430" y="188" text-anchor="middle" font-size="24" font-weight="bold" fill="#0369a1">F</text>`
+      },
+      {
+        id: 4, title: "ข้อ 4: สามเหลี่ยมมุมฉาก I และ J",
+        desc: "วางกลับหัวกัน และความยาวฐาน-ความสูงไม่เท่ากัน",
+        ans: "ไม่เท่ากันทุกประการ", ok: false,
+        draw: () => `
+          <polygon points="100,80 100,260 270,260" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>
+          <text x="155" y="215" font-size="24" font-weight="bold" fill="#15803d">I</text>
+          <polygon points="360,90 500,90 500,290" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>
+          <text x="455" y="160" font-size="24" font-weight="bold" fill="#15803d">J</text>`
+      },
+      {
+        id: 5, title: "ข้อ 5: สามเหลี่ยม K และสามเหลี่ยม L",
+        desc: "รูป K ขนาดเล็กกว่า รูป L ขนาดใหญ่กว่าชัดเจน",
+        ans: "ไม่เท่ากันทุกประการ", ok: false,
+        draw: () => `
+          <polygon points="80,210 210,120 260,210" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+          <text x="180" y="185" font-size="24" font-weight="bold" fill="#b45309">K</text>
+          <polygon points="290,260 470,130 560,260" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+          <text x="445" y="220" font-size="24" font-weight="bold" fill="#b45309">L</text>`
+      },
+      {
+        id: 6, title: "ข้อ 6: รูปสี่เหลี่ยม M และ N",
+        desc: "รูป M และ N เหมือนกันแบบสะท้อนกระจก ต้องพลิกรูปถึงจะทับกันสนิท",
+        ans: "เท่ากันทุกประการ", ok: true, canAnim: "พลิก M ทับ N",
+        draw: () => `
+          <g id="ex1MN_M" style="transition:transform 0.7s ease">
+            <polygon points="100,110 280,110 280,260 65,200" fill="#bfdbfe" stroke="#1e3a5f" stroke-width="3"/>
+            <text x="185" y="185" font-size="24" font-weight="bold" fill="#1e3a5f">M</text>
+          </g>
+          <polygon points="350,110 530,110 565,200 350,260" fill="rgba(191,219,254,0.65)" stroke="#1e3a5f" stroke-width="3"/>
+          <text x="435" y="185" font-size="24" font-weight="bold" fill="#1e3a5f">N</text>`,
+        anim: () => {
+          document.getElementById("ex1MN_M").setAttribute("transform", "translate(630, 0) scale(-1, 1)");
+        }
+      },
+      {
+        id: 7, title: "ข้อ 7: ส่วนของเส้นตรง AB (2 ซม.) และ CD (20 มม.)",
+        desc: "2 เซนติเมตร เท่ากับ 20 มิลลิเมตร พอดี! ดังนั้นยาวเท่ากัน",
+        ans: "เท่ากันทุกประการ", ok: true,
+        draw: () => `
+          <line x1="100" y1="180" x2="260" y2="180" stroke="#1e3a5f" stroke-width="5"/>
+          <circle cx="100" cy="180" r="6" fill="#1e3a5f"/><circle cx="260" cy="180" r="6" fill="#1e3a5f"/>
+          <text x="95" y="210" font-size="20" font-weight="bold">A</text>
+          <text x="255" y="210" font-size="20" font-weight="bold">B</text>
+          <text x="180" y="165" text-anchor="middle" font-size="20" font-weight="bold" fill="#dc2626">2 ซม.</text>
+
+          <line x1="410" y1="250" x2="470" y2="100" stroke="#1e3a5f" stroke-width="5"/>
+          <circle cx="410" cy="250" r="6" fill="#1e3a5f"/><circle cx="470" cy="100" r="6" fill="#1e3a5f"/>
+          <text x="385" y="260" font-size="20" font-weight="bold">C</text>
+          <text x="480" y="105" font-size="20" font-weight="bold">D</text>
+          <text x="475" y="190" font-size="20" font-weight="bold" fill="#dc2626">20 มม.</text>`
+      },
+      {
+        id: 8, title: "ข้อ 8: มุมฉาก A และมุมฉาก B",
+        desc: "ทั้งสองรูปมีสัญลักษณ์มุมฉาก (90°) เท่ากัน",
+        ans: "เท่ากันทุกประการ", ok: true,
+        draw: () => `
+          <polyline points="110,90 110,250 270,250" fill="none" stroke="#1e3a5f" stroke-width="4"/>
+          <rect x="110" y="220" width="30" height="30" fill="rgba(216,180,254,0.6)" stroke="#1e3a5f" stroke-width="2"/>
+          <text x="85" y="262" font-size="22" font-weight="bold">A</text>
+
+          <polyline points="350,210 460,100 570,210" fill="none" stroke="#1e3a5f" stroke-width="4"/>
+          <polygon points="460,100 481,121 460,142 439,121" fill="rgba(216,180,254,0.6)" stroke="#1e3a5f" stroke-width="2"/>
+          <text x="453" y="85" font-size="22" font-weight="bold">B</text>`
+      }
+    ];
+    let curEx1 = 0;
+    const ex1Pills = document.getElementById("ex1Pills");
+    ex1Data.forEach((item, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn btn-outline" + (idx === 0 ? " active-choice" : "");
+      b.textContent = "ข้อ " + item.id;
+      b.onclick = () => loadEx1(idx);
+      ex1Pills.appendChild(b);
+    });
+    function loadEx1(idx) {
+      curEx1 = idx;
+      const item = ex1Data[idx];
+      Array.from(ex1Pills.children).forEach((b, i) => b.classList.toggle("active-choice", i === idx));
+      document.getElementById("ex1Svg").innerHTML = item.draw();
+      document.getElementById("ex1Title").textContent = item.title;
+      document.getElementById("ex1Desc").textContent = item.desc;
+      const animRow = document.getElementById("ex1AnimRow");
+      animRow.innerHTML = "";
+      if (item.canAnim) {
+        const ab = document.createElement("button");
+        ab.type = "button";
+        ab.className = "btn btn-amber";
+        ab.textContent = item.canAnim;
+        ab.onclick = () => { item.anim(); playTone(580, 0.12); };
+        const rb = document.createElement("button");
+        rb.type = "button";
+        rb.className = "btn btn-outline";
+        rb.textContent = "รีเซ็ตภาพ";
+        rb.onclick = () => { document.getElementById("ex1Svg").innerHTML = item.draw(); };
+        animRow.appendChild(ab);
+        animRow.appendChild(rb);
+      }
+      const box = document.getElementById("ex1AnsBox");
+      box.className = "answer-pill " + (item.ok ? "ans-yes" : "ans-no");
+      box.textContent = item.ans;
+    }
+    function toggleEx1Ans() {
+      const box = document.getElementById("ex1AnsBox");
+      box.classList.toggle("show");
+      if (box.classList.contains("show")) playTone(660, 0.12);
+    }
+    loadEx1(0);
+
+    // --- 1.3 Triangles ---
+    function setTriMode(m) {
+      document.getElementById("triMode1").style.display = m === 1 ? "grid" : "none";
+      document.getElementById("triMode2").style.display = m === 2 ? "grid" : "none";
+      document.getElementById("btnTriMode1").classList.toggle("active-choice", m === 1);
+      document.getElementById("btnTriMode2").classList.toggle("active-choice", m === 2);
+    }
+    const triState = { x: 490, y: 210, rot: 25, flip: 1 };
+    const triSvg = document.getElementById("triSvg");
+    const triXYZ = document.getElementById("triXYZ");
+    const triRotSlider = document.getElementById("triRotSlider");
+    const triRotVal = document.getElementById("triRotVal");
+    function renderTri() {
+      triXYZ.setAttribute("transform", `translate(${triState.x}, ${triState.y}) rotate(${triState.rot}) scale(${triState.flip}, 1)`);
+      triRotSlider.value = triState.rot;
+      triRotVal.textContent = triState.rot + "°";
+    }
+    triRotSlider.addEventListener("input", () => {
+      triState.rot = Number(triRotSlider.value);
+      renderTri();
+    });
+    makeDraggable(triSvg, triXYZ, () => triState, (x,y) => { triState.x=x; triState.y=y; }, renderTri);
+    function flipTri() { triState.flip *= -1; renderTri(); playTone(480, 0.1); }
+    function snapTri() { triState.x = 190; triState.y = 220; triState.rot = 0; triState.flip = 1; renderTri(); playTone(660, 0.15); }
+    function resetTri() { triState.x = 490; triState.y = 210; triState.rot = 25; triState.flip = 1; renderTri(); }
+
+    function highlightCorr(step) {
+      const cols = { 1: "#dc2626", 2: "#2563eb", 3: "#16a34a" };
+      ["A","B","C","D","E","F"].forEach(ch => {
+        document.getElementById("pt" + ch).setAttribute("fill", "#94a3b8");
+        document.getElementById("lbl" + ch).className = "";
+      });
+      ["sAB","sBC","sCA","sDE","sEF","sFD"].forEach(s => {
+        document.getElementById(s).setAttribute("stroke", "#334155");
+      });
+      const detail = document.getElementById("corrDetailBox");
+      if (step === 1) {
+        ["A","D"].forEach(ch => { document.getElementById("pt"+ch).setAttribute("fill", cols[1]); document.getElementById("lbl"+ch).className="c1"; });
+        ["sBC","sEF"].forEach(s => document.getElementById(s).setAttribute("stroke", cols[1]));
+        detail.innerHTML = `<span class="c1">คู่ที่ 1 (ตัวหน้า):</span> มุม CÂB = มุม FÊD (จุดยอด A คู่ D)<br>และด้านตรงข้ามมุม <b>BC = EF</b>`;
+      } else if (step === 2) {
+        ["B","E"].forEach(ch => { document.getElementById("pt"+ch).setAttribute("fill", cols[2]); document.getElementById("lbl"+ch).className="c2"; });
+        ["sCA","sFD"].forEach(s => document.getElementById(s).setAttribute("stroke", cols[2]));
+        detail.innerHTML = `<span class="c2">คู่ที่ 2 (ตัวกลาง):</span> มุม A<b>B</b>C = มุม D<b>E</b>F (จุดยอด B คู่ E)<br>และด้านตรงข้ามมุม <b>CA = FD</b>`;
+      } else if (step === 3) {
+        ["C","F"].forEach(ch => { document.getElementById("pt"+ch).setAttribute("fill", cols[3]); document.getElementById("lbl"+ch).className="c3"; });
+        ["sAB","sDE"].forEach(s => document.getElementById(s).setAttribute("stroke", cols[3]));
+        detail.innerHTML = `<span class="c3">คู่ที่ 3 (ตัวท้าย):</span> มุม B<b>C</b>A = มุม E<b>F</b>D (จุดยอด C คู่ F)<br>และด้านตรงข้ามมุม <b>AB = DE</b>`;
+      } else {
+        document.getElementById("lblA").className="c1"; document.getElementById("lblD").className="c1";
+        document.getElementById("lblB").className="c2"; document.getElementById("lblE").className="c2";
+        document.getElementById("lblC").className="c3"; document.getElementById("lblF").className="c3";
+        document.getElementById("ptA").setAttribute("fill", cols[1]); document.getElementById("ptD").setAttribute("fill", cols[1]);
+        document.getElementById("ptB").setAttribute("fill", cols[2]); document.getElementById("ptE").setAttribute("fill", cols[2]);
+        document.getElementById("ptC").setAttribute("fill", cols[3]); document.getElementById("ptF").setAttribute("fill", cols[3]);
+        detail.innerHTML = `<b>มุมสมนัย:</b> ∠ABC = ∠DEF, ∠BCA = ∠EFD, ∠CAB = ∠FDE<br><b>ด้านสมนัย:</b> AB = DE, BC = EF, CA = FD`;
+      }
+      playTone(580, 0.1);
+    }
+
+    // --- Exercise 2 (Items 1-2 from Page 61) ---
+    const ex2Data = {
+      1: {
+        svg: `
+          <polygon points="70,260 280,260 150,110" fill="#fed7aa" stroke="#9a3412" stroke-width="3"/>
+          <text x="50" y="270" font-size="22" font-weight="bold">A</text>
+          <text x="290" y="270" font-size="22" font-weight="bold">B</text>
+          <text x="142" y="96" font-size="22" font-weight="bold">C</text>
+
+          <polygon points="390,70 390,280 540,280" fill="#d9f99d" stroke="#3f6212" stroke-width="3"/>
+          <text x="382" y="56" font-size="22" font-weight="bold">Y</text>
+          <text x="366" y="290" font-size="22" font-weight="bold">Z</text>
+          <text x="550" y="290" font-size="22" font-weight="bold">X</text>`,
+        pairs: [
+          ["CB สมนัยกับ", "ZY"], ["CÂB สมนัยกับ", "ZÂY → Z X̂ Y (∠ZXY)"],
+          ["AC สมนัยกับ", "XZ"], ["A B̂ C สมนัยกับ", "XŶZ (∠XYZ)"],
+          ["BA สมนัยกับ", "YX"], ["B Ĉ A สมนัยกับ", "Y Ẑ X (∠YZX)"]
+        ],
+        cleanPairs: [
+          ["CB สมนัยกับ", "ZY"], ["∠CAB สมนัยกับ", "∠ZXY"],
+          ["AC สมนัยกับ", "XZ"], ["∠ABC สมนัยกับ", "∠XYZ"],
+          ["BA สมนัยกับ", "YX"], ["∠BCA สมนัยกับ", "∠YZX"]
+        ],
+        tip: "<b>ข้อ 1:</b> รูปขวาหมุนตั้งขึ้น! สังเกตมุมที่เท่ากัน A คู่ Z, B คู่ X, C คู่ Y (ΔABC ≅ ΔZXY)"
+      },
+      2: {
+        svg: `
+          <polygon points="100,180 340,70 460,180 340,290" fill="#bfdbfe" stroke="#1e3a5f" stroke-width="3"/>
+          <line x1="100" y1="180" x2="460" y2="180" stroke="#dc2626" stroke-width="4"/>
+          <text x="78" y="188" font-size="22" font-weight="bold">A</text>
+          <text x="470" y="188" font-size="22" font-weight="bold">B</text>
+          <text x="335" y="56" font-size="22" font-weight="bold">C</text>
+          <text x="335" y="316" font-size="22" font-weight="bold">D</text>
+          <text x="280" y="168" font-size="16" font-weight="bold" fill="#dc2626">ด้านร่วม AB</text>`,
+        cleanPairs: [
+          ["CB =", "DB"], ["∠CAB =", "∠DAB"],
+          ["AC =", "AD"], ["∠ABC =", "∠ABD"],
+          ["AB =", "AB"], ["∠BCA =", "∠BDA"]
+        ],
+        tip: "<b>ข้อ 2 (△ABC ≅ △ABD):</b> ด้าน <b>AB</b> (สีแดง) เป็นด้านร่วมของรูปบนและรูปล่าง จึงยาวเท่ากัน (AB = AB)"
+      }
+    };
+    let curEx2 = 1;
+    function setEx2Q(q) {
+      curEx2 = q;
+      document.getElementById("btnEx2Q1").classList.toggle("active-choice", q === 1);
+      document.getElementById("btnEx2Q2").classList.toggle("active-choice", q === 2);
+      const data = ex2Data[q];
+      document.getElementById("ex2Svg").innerHTML = data.svg;
+      document.getElementById("ex2Tip").innerHTML = data.tip;
+      const grid = document.getElementById("ex2FillGrid");
+      grid.innerHTML = "";
+      data.cleanPairs.forEach(([qText, aText]) => {
+        const item = document.createElement("div");
+        item.className = "fill-item";
+        item.innerHTML = `<span>${qText}</span><span class="fill-blank">?</span>`;
+        item.onclick = () => {
+          const b = item.querySelector(".fill-blank");
+          const rev = b.classList.toggle("revealed");
+          b.textContent = rev ? aText : "?";
+          if (rev) playTone(660, 0.1);
+        };
+        grid.appendChild(item);
+      });
+    }
+    function revealAllEx2(show) {
+      const data = ex2Data[curEx2];
+      document.querySelectorAll("#ex2FillGrid .fill-item").forEach((item, i) => {
+        const b = item.querySelector(".fill-blank");
+        b.classList.toggle("revealed", show);
+        b.textContent = show ? data.cleanPairs[i][1] : "?";
+      });
+      if (show) playTone(660, 0.15);
+    }
+    setEx2Q(1);
+  </script>
+</body>
+</html>

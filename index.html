@@ -620,7 +620,7 @@
           </div>
           <div class="controls-col">
             <div class="tip-box">
-              <b>วิธีอ่านมุมและสังเกตคู่สมนัย:</b> ตัวอักษร<b>ตรงกลาง</b>คือจุดยอดมุม (เช่น ∠C<b>A</b>B มี <b>A</b> เป็นจุดยอด) กดปุ่มทีละสีเพื่อเทียบส่วนโค้งมุมและขีดบอกด้านที่เท่ากัน!
+              <b>วิธีอ่านมุมและสังเกตคู่สมนัย:</b> ตัวอักษร<b>ตรงกลาง</b>คือจุดยอดมุม (เช่น ∠B<b>A</b>C มี <b>A</b> เป็นจุดยอด) ส่วนตัวหน้า–หลังบอกแขนของมุม กดปุ่มทีละสีเพื่อเทียบ<b>ขีดที่มุม</b>และ<b>ขีดที่ด้าน</b>ที่เท่ากัน!
             </div>
             <div class="btn-row">
               <button class="btn" style="background:#dc2626; color:#fff;" type="button" onclick="highlightCorr(1)">คู่ที่ 1 (ตัวแรก: A ↔ D)</button>
@@ -1072,29 +1072,45 @@
       }
       return out;
     }
+    function makeArcTicks(v, p1, p2, r, count, color) {
+      let a1 = Math.atan2(p1[1] - v[1], p1[0] - v[0]);
+      let a2 = Math.atan2(p2[1] - v[1], p2[0] - v[0]);
+      let diff = a2 - a1;
+      while (diff <= -Math.PI) diff += 2 * Math.PI;
+      while (diff > Math.PI) diff -= 2 * Math.PI;
+      const mid = a1 + diff / 2;
+      let out = "";
+      for (let i = 0; i < count; i++) {
+        const ang = mid + (i - (count - 1) / 2) * 0.16;
+        const x1 = v[0] + (r - 6) * Math.cos(ang), y1 = v[1] + (r - 6) * Math.sin(ang);
+        const x2 = v[0] + (r + 6) * Math.cos(ang), y2 = v[1] + (r + 6) * Math.sin(ang);
+        out += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/>`;
+      }
+      return out;
+    }
     function renderCorrMarks(step) {
       const cols = { 1: "#dc2626", 2: "#2563eb", 3: "#16a34a" };
-      const fills = { 1: "rgba(220,38,38,0.22)", 2: "rgba(37,99,235,0.22)", 3: "rgba(22,163,74,0.22)" };
+      const fills = { 1: "rgba(220,38,38,0.18)", 2: "rgba(37,99,235,0.18)", 3: "rgba(22,163,74,0.18)" };
       const show1 = step === 0 || step === 1;
       const show2 = step === 0 || step === 2;
       const show3 = step === 0 || step === 3;
       let arcsHtml = "";
       if (show1) {
         arcsHtml += `<path d="${makeArcPath(corrPts.A, corrPts.C, corrPts.B, 34)}" fill="${fills[1]}"/>`;
-        arcsHtml += `<path d="${makeArcStroke(corrPts.A, corrPts.C, corrPts.B, 34)}" fill="none" stroke="${cols[1]}" stroke-width="3"/>`;
+        arcsHtml += `<path d="${makeArcStroke(corrPts.A, corrPts.C, corrPts.B, 34)}" fill="none" stroke="${cols[1]}" stroke-width="2.8"/>`;
+        arcsHtml += makeArcTicks(corrPts.A, corrPts.C, corrPts.B, 34, 1, cols[1]);
         arcsHtml += `<text x="95" y="232" font-size="13" font-weight="bold" fill="${cols[1]}">74°</text>`;
       }
       if (show2) {
         arcsHtml += `<path d="${makeArcPath(corrPts.B, corrPts.A, corrPts.C, 40)}" fill="${fills[2]}"/>`;
-        arcsHtml += `<path d="${makeArcStroke(corrPts.B, corrPts.A, corrPts.C, 34)}" fill="none" stroke="${cols[2]}" stroke-width="2.5"/>`;
-        arcsHtml += `<path d="${makeArcStroke(corrPts.B, corrPts.A, corrPts.C, 40)}" fill="none" stroke="${cols[2]}" stroke-width="2.5"/>`;
+        arcsHtml += `<path d="${makeArcStroke(corrPts.B, corrPts.A, corrPts.C, 40)}" fill="none" stroke="${cols[2]}" stroke-width="2.8"/>`;
+        arcsHtml += makeArcTicks(corrPts.B, corrPts.A, corrPts.C, 40, 2, cols[2]);
         arcsHtml += `<text x="208" y="236" font-size="13" font-weight="bold" fill="${cols[2]}">43°</text>`;
       }
       if (show3) {
-        arcsHtml += `<path d="${makeArcPath(corrPts.C, corrPts.B, corrPts.A, 42)}" fill="${fills[3]}"/>`;
-        arcsHtml += `<path d="${makeArcStroke(corrPts.C, corrPts.B, corrPts.A, 32)}" fill="none" stroke="${cols[3]}" stroke-width="2.2"/>`;
-        arcsHtml += `<path d="${makeArcStroke(corrPts.C, corrPts.B, corrPts.A, 37)}" fill="none" stroke="${cols[3]}" stroke-width="2.2"/>`;
-        arcsHtml += `<path d="${makeArcStroke(corrPts.C, corrPts.B, corrPts.A, 42)}" fill="none" stroke="${cols[3]}" stroke-width="2.2"/>`;
+        arcsHtml += `<path d="${makeArcPath(corrPts.C, corrPts.B, corrPts.A, 38)}" fill="${fills[3]}"/>`;
+        arcsHtml += `<path d="${makeArcStroke(corrPts.C, corrPts.B, corrPts.A, 38)}" fill="none" stroke="${cols[3]}" stroke-width="2.8"/>`;
+        arcsHtml += makeArcTicks(corrPts.C, corrPts.B, corrPts.A, 38, 3, cols[3]);
         arcsHtml += `<text x="98" y="142" font-size="13" font-weight="bold" fill="${cols[3]}">63°</text>`;
       }
       document.getElementById("arcsABC").innerHTML = arcsHtml;
@@ -1138,15 +1154,15 @@
       if (step === 1) {
         ["A","D"].forEach(ch => { document.getElementById("pt"+ch).setAttribute("fill", cols[1]); document.getElementById("lbl"+ch).className="c1"; });
         ["sAB","sCA","sDE","sFD"].forEach(s => { document.getElementById(s).setAttribute("stroke", cols[1]); document.getElementById(s).setAttribute("stroke-width", "5.5"); });
-        detail.innerHTML = `<span class="c1">คู่ที่ 1 (ตัวแรก A ↔ D):</span> มุม ∠C<b>A</b>B = ∠F<b>D</b>E (กาง 74° เท่ากัน)<br>ดูตัวอักษรตรงกลางเป็นจุดยอดมุม และดูด้านตรงข้ามมุม <b>BC = EF</b> (ขีด 2 ขีด)`;
+        detail.innerHTML = `<span class="c1">คู่ที่ 1 (ตัวแรก A ↔ D):</span> มุม ∠B<b>A</b>C = ∠E<b>D</b>F (ขีดมุม 1 ขีด, กาง 74° เท่ากัน)<br>จุดยอดมุม <b>A</b> คู่ <b>D</b> และด้านตรงข้ามมุม <b>BC = EF</b> (ขีดด้าน 2 ขีด)`;
       } else if (step === 2) {
         ["B","E"].forEach(ch => { document.getElementById("pt"+ch).setAttribute("fill", cols[2]); document.getElementById("lbl"+ch).className="c2"; });
         ["sAB","sBC","sDE","sEF"].forEach(s => { document.getElementById(s).setAttribute("stroke", cols[2]); document.getElementById(s).setAttribute("stroke-width", "5.5"); });
-        detail.innerHTML = `<span class="c2">คู่ที่ 2 (ตัวกลาง B ↔ E):</span> มุม ∠A<b>B</b>C = ∠D<b>E</b>F (กาง 43° เท่ากัน)<br>ดูตัวอักษรตรงกลางเป็นจุดยอดมุม และดูด้านตรงข้ามมุม <b>CA = FD</b> (ขีด 3 ขีด)`;
+        detail.innerHTML = `<span class="c2">คู่ที่ 2 (ตัวกลาง B ↔ E):</span> มุม ∠A<b>B</b>C = ∠D<b>E</b>F (ขีดมุม 2 ขีด, กาง 43° เท่ากัน)<br>จุดยอดมุม <b>B</b> คู่ <b>E</b> และด้านตรงข้ามมุม <b>CA = FD</b> (ขีดด้าน 3 ขีด)`;
       } else if (step === 3) {
         ["C","F"].forEach(ch => { document.getElementById("pt"+ch).setAttribute("fill", cols[3]); document.getElementById("lbl"+ch).className="c3"; });
         ["sBC","sCA","sEF","sFD"].forEach(s => { document.getElementById(s).setAttribute("stroke", cols[3]); document.getElementById(s).setAttribute("stroke-width", "5.5"); });
-        detail.innerHTML = `<span class="c3">คู่ที่ 3 (ตัวท้าย C ↔ F):</span> มุม ∠B<b>C</b>A = ∠E<b>F</b>D (กาง 63° เท่ากัน)<br>ดูตัวอักษรตรงกลางเป็นจุดยอดมุม และดูด้านตรงข้ามมุม <b>AB = DE</b> (ขีด 1 ขีด)`;
+        detail.innerHTML = `<span class="c3">คู่ที่ 3 (ตัวท้าย C ↔ F):</span> มุม ∠A<b>C</b>B = ∠D<b>F</b>E (ขีดมุม 3 ขีด, กาง 63° เท่ากัน)<br>จุดยอดมุม <b>C</b> คู่ <b>F</b> และด้านตรงข้ามมุม <b>AB = DE</b> (ขีดด้าน 1 ขีด)`;
       } else {
         document.getElementById("lblA").className="c1"; document.getElementById("lblD").className="c1";
         document.getElementById("lblB").className="c2"; document.getElementById("lblE").className="c2";
@@ -1154,7 +1170,7 @@
         document.getElementById("ptA").setAttribute("fill", cols[1]); document.getElementById("ptD").setAttribute("fill", cols[1]);
         document.getElementById("ptB").setAttribute("fill", cols[2]); document.getElementById("ptE").setAttribute("fill", cols[2]);
         document.getElementById("ptC").setAttribute("fill", cols[3]); document.getElementById("ptF").setAttribute("fill", cols[3]);
-        detail.innerHTML = `<b>มุมสมนัย (ดูจุดยอดตัวกลางและส่วนโค้งสีเดียวกัน):</b> ∠C<b>A</b>B = ∠F<b>D</b>E, ∠A<b>B</b>C = ∠D<b>E</b>F, ∠B<b>C</b>A = ∠E<b>F</b>D<br><b>ด้านสมนัย (ดูขีดบอกความยาวเท่า):</b> AB = DE, BC = EF, CA = FD`;
+        detail.innerHTML = `<b>มุมสมนัย (ดูจุดยอดตัวกลางและขีดที่มุม):</b> ∠B<b>A</b>C = ∠E<b>D</b>F, ∠A<b>B</b>C = ∠D<b>E</b>F, ∠A<b>C</b>B = ∠D<b>F</b>E<br><b>ด้านสมนัย (ดูขีดบอกความยาวเท่า):</b> AB = DE, BC = EF, CA = FD`;
       }
       playTone(580, 0.1);
     }

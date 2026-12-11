@@ -515,4 +515,723 @@
               <h3 id="ex1Title" style="margin:0 0 8px; color:var(--navy);">ข้อ 1</h3>
               <p id="ex1Desc" style="margin:0 0 12px; font-size:1rem; line-height:1.5;"></p>
               <div class="btn-row" id="ex1AnimRow" style="margin-bottom:12px;"></div>
-              <button class="btn btn-primary" type=
+              <button class="btn btn-primary" type="button" onclick="toggleEx1Ans()">ตรวจคำตอบ</button>
+              <div id="ex1AnsBox" class="answer-pill" style="margin-top:12px; width:100%; text-align:center;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 1.3 TRIANGLES & CORRESPONDING -->
+    <section class="panel" id="tab-tri">
+      <div class="card" style="flex:1; display:flex; flex-direction:column;">
+        <div class="title-row">
+          <h2>1.3 ความเท่ากันทุกประการของรูปสามเหลี่ยม</h2>
+          <div class="btn-row">
+            <button class="btn btn-outline active-choice" id="btnTriMode1" type="button" onclick="setTriMode(1)">โหมด 1: ทาบแผ่นใสสามเหลี่ยม</button>
+            <button class="btn btn-outline" id="btnTriMode2" type="button" onclick="setTriMode(2)">โหมด 2: อ่านชื่อ & คู่สมนัย (หน้า 60)</button>
+          </div>
+        </div>
+
+        <!-- Mode 1: Overlap Triangles -->
+        <div id="triMode1" class="split-grid">
+          <div class="stage-box" id="triStageBox">
+            <svg id="triSvg" viewBox="0 0 700 400">
+              <!-- Target Triangle ABC -->
+              <g id="triABC" transform="translate(190, 220)">
+                <polygon points="-90,60 90,60 -20,-80" fill="rgba(217,119,6,0.22)" stroke="#1e3a5f" stroke-width="4" stroke-linejoin="round"/>
+                <text x="-112" y="75" font-size="20" font-weight="bold" fill="#1e3a5f">A</text>
+                <text x="98" y="75" font-size="20" font-weight="bold" fill="#1e3a5f">B</text>
+                <text x="-26" y="-92" font-size="20" font-weight="bold" fill="#1e3a5f">C</text>
+              </g>
+              <!-- Draggable Triangle XYZ -->
+              <g id="triXYZ" class="draggable" transform="translate(490, 210) rotate(25) scale(1, 1)">
+                <polygon points="-90,60 90,60 -20,-80" fill="rgba(37,99,235,0.25)" stroke="#2563eb" stroke-width="4" stroke-linejoin="round"/>
+                <text x="-112" y="75" font-size="20" font-weight="bold" fill="#2563eb">X</text>
+                <text x="98" y="75" font-size="20" font-weight="bold" fill="#2563eb">Y</text>
+                <text x="-26" y="-92" font-size="20" font-weight="bold" fill="#2563eb">Z</text>
+              </g>
+            </svg>
+          </div>
+          <div class="controls-col">
+            <div class="tip-box">
+              <b>สังเกต:</b> เมื่อนำส่วนของเส้นตรง 3 เส้นและมุม 3 มุมมาประกอบกัน จะได้รูปสามเหลี่ยม<br>
+              ลองลาก หมุน หรือกด <b>พลิกรูป</b> เพื่อทาบ ΔXYZ ลงบน ΔABC
+            </div>
+            <div class="control-group">
+              <label for="triRotSlider">หมุน ΔXYZ: <span id="triRotVal">25°</span></label>
+              <input type="range" id="triRotSlider" min="-180" max="180" value="25">
+              <div class="btn-row">
+                <button class="btn btn-amber" type="button" onclick="flipTri()">พลิกรูป (ซ้าย-ขวา)</button>
+                <button class="btn btn-green" type="button" onclick="snapTri()">ทาบลงบน ABC</button>
+                <button class="btn btn-outline" type="button" onclick="resetTri()">รีเซ็ต</button>
+              </div>
+            </div>
+            <button class="btn btn-outline" type="button" onclick="toggleSummary('sum13', this)">ดูข้อสรุป 1.3</button>
+            <div class="summary-box" id="sum13" style="display:none;">
+              <b>สรุป 1.3:</b> สามเหลี่ยม 2 รูปเท่ากันทุกประการ ก็ต่อเมื่อ <b>ด้านคู่ที่สมนัยกัน</b> และ <b>มุมคู่ที่สมนัยกัน</b> เท่ากันเป็นคู่ๆ
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode 2: Corresponding Pairs (Page 60) -->
+        <div id="triMode2" class="split-grid" style="display:none;">
+          <div class="stage-box" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px;">
+            <div style="font-size:1.75rem; font-weight:800; margin-bottom:6px; letter-spacing:1px;">
+              △<span id="lblA">A</span><span id="lblB">B</span><span id="lblC">C</span>
+              &nbsp;≅&nbsp;
+              △<span id="lblD">D</span><span id="lblE">E</span><span id="lblF">F</span>
+            </div>
+            <svg id="corrSvg" viewBox="0 0 660 310" style="min-height:290px;">
+              <!-- Left Triangle ABC: A(55,250) B(285,250) C(105,80) -->
+              <g id="corrABCGroup">
+                <polygon points="55,250 285,250 105,80" fill="rgba(148,163,184,0.16)" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+                <!-- Angle arcs rendered by JS -->
+                <g id="arcsABC"></g>
+                <line id="sAB" x1="55" y1="250" x2="285" y2="250" stroke="#334155" stroke-width="4.5" stroke-linecap="round"/>
+                <line id="sBC" x1="285" y1="250" x2="105" y2="80" stroke="#334155" stroke-width="4.5" stroke-linecap="round"/>
+                <line id="sCA" x1="105" y1="80" x2="55" y2="250" stroke="#334155" stroke-width="4.5" stroke-linecap="round"/>
+                <!-- Side tick marks rendered by JS -->
+                <g id="ticksABC"></g>
+                <circle id="ptA" cx="55" cy="250" r="9" fill="#94a3b8"/>
+                <circle id="ptB" cx="285" cy="250" r="9" fill="#94a3b8"/>
+                <circle id="ptC" cx="105" cy="80" r="9" fill="#94a3b8"/>
+                <text x="28" y="264" font-size="22" font-weight="bold" fill="#0f172a">A</text>
+                <text x="295" y="264" font-size="22" font-weight="bold" fill="#0f172a">B</text>
+                <text x="97" y="63" font-size="22" font-weight="bold" fill="#0f172a">C</text>
+              </g>
+
+              <!-- Right Triangle DEF (geometrically congruent rigid transform of ABC) -->
+              <g id="corrDEFGroup" style="transition: transform 0.8s ease-in-out;" transform="translate(330, -15) rotate(-32, 148.33, 193.33)">
+                <polygon points="55,250 285,250 105,80" fill="rgba(217,119,6,0.15)" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+                <g id="arcsDEF"></g>
+                <line id="sDE" x1="55" y1="250" x2="285" y2="250" stroke="#334155" stroke-width="4.5" stroke-linecap="round"/>
+                <line id="sEF" x1="285" y1="250" x2="105" y2="80" stroke="#334155" stroke-width="4.5" stroke-linecap="round"/>
+                <line id="sFD" x1="105" y1="80" x2="55" y2="250" stroke="#334155" stroke-width="4.5" stroke-linecap="round"/>
+                <g id="ticksDEF"></g>
+                <circle id="ptD" cx="55" cy="250" r="9" fill="#94a3b8"/>
+                <circle id="ptE" cx="285" cy="250" r="9" fill="#94a3b8"/>
+                <circle id="ptF" cx="105" cy="80" r="9" fill="#94a3b8"/>
+                <text x="28" y="268" font-size="22" font-weight="bold" fill="#0f172a" transform="rotate(32, 36, 260)">D</text>
+                <text x="295" y="266" font-size="22" font-weight="bold" fill="#0f172a" transform="rotate(32, 303, 258)">E</text>
+                <text x="95" y="62" font-size="22" font-weight="bold" fill="#0f172a" transform="rotate(32, 103, 54)">F</text>
+              </g>
+            </svg>
+          </div>
+          <div class="controls-col">
+            <div class="tip-box">
+              <b>วิธีอ่านมุมและสังเกตคู่สมนัย:</b> ตัวอักษร<b>ตรงกลาง</b>คือจุดยอดมุม (เช่น ∠C<b>A</b>B มี <b>A</b> เป็นจุดยอด) กดปุ่มทีละสีเพื่อเทียบส่วนโค้งมุมและขีดบอกด้านที่เท่ากัน!
+            </div>
+            <div class="btn-row">
+              <button class="btn" style="background:#dc2626; color:#fff;" type="button" onclick="highlightCorr(1)">คู่ที่ 1 (ตัวแรก: A ↔ D)</button>
+              <button class="btn" style="background:#2563eb; color:#fff;" type="button" onclick="highlightCorr(2)">คู่ที่ 2 (ตัวกลาง: B ↔ E)</button>
+              <button class="btn" style="background:#16a34a; color:#fff;" type="button" onclick="highlightCorr(3)">คู่ที่ 3 (ตัวท้าย: C ↔ F)</button>
+              <button class="btn btn-outline" type="button" onclick="highlightCorr(0)">แสดงทั้งหมด</button>
+              <button class="btn btn-amber" id="btnCorrOverlap" type="button" onclick="toggleCorrOverlap()">หมุนทาบให้ดู</button>
+            </div>
+            <div class="card" id="corrDetailBox" style="background:#f8fafc; font-size:1.02rem; line-height:1.65;">
+              กดปุ่มด้านบนเพื่อดูมุมสมนัย (ส่วนโค้งมุมสีเดียวกัน) และด้านสมนัยทีละคู่ หรือกด <b>หมุนทาบให้ดู</b> เพื่อพิสูจน์ว่าทับกันสนิท
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: EXERCISE 2 -->
+    <section class="panel" id="tab-ex2">
+      <div class="card" style="flex:1; display:flex; flex-direction:column;">
+        <div class="title-row">
+          <h2>แบบฝึกหัดที่ 2 (หน้า 61)</h2>
+          <div class="btn-row">
+            <button class="btn btn-outline active-choice" id="btnEx2Q1" type="button" onclick="setEx2Q(1)">ข้อ 1 (△ABC ≅ △ZXY)</button>
+            <button class="btn btn-outline" id="btnEx2Q2" type="button" onclick="setEx2Q(2)">ข้อ 2 (△ABC ≅ △ABD)</button>
+          </div>
+        </div>
+        <div class="split-grid">
+          <div class="stage-box" style="display:flex; align-items:center; justify-content:center;">
+            <svg id="ex2Svg" viewBox="0 0 640 360"></svg>
+          </div>
+          <div class="controls-col">
+            <div class="btn-row">
+              <button class="btn btn-green" type="button" onclick="revealAllEx2(true)">ตรวจคำตอบทั้งหมด</button>
+              <button class="btn btn-outline" type="button" onclick="revealAllEx2(false)">ซ่อนคำตอบ</button>
+            </div>
+            <div class="fill-grid" id="ex2FillGrid"></div>
+            <div class="tip-box" id="ex2Tip"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: SUMMARY -->
+    <section class="panel" id="tab-summary">
+      <div class="card" style="flex:1;">
+        <div class="title-row">
+          <h2>สรุปบทเรียน & เตรียมพร้อมคาบหน้า</h2>
+          <span class="badge">เวลา 2 นาที</span>
+        </div>
+        <div class="intro-cards" style="margin-top:10px;">
+          <div class="card" style="background:#f8fafc;">
+            <h3 style="margin-top:0; color:var(--navy);">📌 สิ่งที่ได้เรียนวันนี้</h3>
+            <ul style="font-size:1.1rem; line-height:1.9; padding-left:22px; margin:0;">
+              <li><b>ความเท่ากันทุกประการ (≅):</b> วางซ้อนทับกันได้สนิทพอดี</li>
+              <li><b>ส่วนของเส้นตรง:</b> ยาวเท่ากัน → เท่ากันทุกประการ</li>
+              <li><b>มุม:</b> ขนาด (องศา) เท่ากัน → เท่ากันทุกประการ (ไม่สนความยาวแขน)</li>
+              <li><b>รูปสามเหลี่ยม:</b> ด้านสมนัยยาวเท่ากัน 3 คู่ และมุมสมนัยกางเท่ากัน 3 คู่</li>
+            </ul>
+          </div>
+          <div class="card" style="background:var(--blue-soft); border-color:var(--blue);">
+            <h3 style="margin-top:0; color:var(--blue);">🚀 คาบหน้าเรียนอะไร?</h3>
+            <p style="font-size:1.1rem; line-height:1.7;">
+              วันนี้เราใช้ <b>แผ่นใส</b> มาวางทับกันเพื่อพิสูจน์ว่าสามเหลี่ยมสองรูปเท่ากันทุกประการ...
+            </p>
+            <p style="font-size:1.15rem; font-weight:700; color:var(--navy); line-height:1.6;">
+              แต่ในคาบหน้า เราไม่ต้องตัดแผ่นใสมาทาบกันแล้วครับ! เราจะมี <u>ทฤษฎีบท</u> (เช่น ด.ม.ด., ม.ด.ม., ด.ด.ด.) มาช่วยเช็กแค่บางส่วนก็สรุปได้เลย
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // --- Audio helper (Web Audio API, 100% offline) ---
+    let soundEnabled = true;
+    let audioCtx = null;
+    function playTone(freq, dur) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+    document.getElementById("soundToggle").addEventListener("click", function () {
+      soundEnabled = !soundEnabled;
+      this.textContent = soundEnabled ? "🔊 เสียง: เปิด" : "🔇 เสียง: ปิด";
+    });
+
+    // --- Tab switching ---
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        playTone(520, 0.08);
+      });
+    });
+
+    // --- Intro Slides ---
+    function toggleIntroSlide(n) {
+      if (n === 1) {
+        document.getElementById("introCardB").setAttribute("transform", "translate(-160, 0)");
+        document.getElementById("introAns1").classList.add("show");
+        playTone(660, 0.14);
+      } else {
+        document.getElementById("introCardD").setAttribute("transform", "translate(-155, 0)");
+        document.getElementById("introAns2").classList.add("show");
+        playTone(330, 0.14);
+      }
+    }
+    function resetIntroSlide(n) {
+      if (n === 1) {
+        document.getElementById("introCardB").setAttribute("transform", "translate(0, 0)");
+        document.getElementById("introAns1").classList.remove("show");
+      } else {
+        document.getElementById("introCardD").setAttribute("transform", "translate(0, 0)");
+        document.getElementById("introAns2").classList.remove("show");
+      }
+    }
+
+    // --- Generic SVG Pointer Drag helper ---
+    function makeDraggable(svgEl, groupEl, getState, setState, onUpdate) {
+      let dragging = false, startPt = {x:0, y:0}, orig = {x:0, y:0};
+      function getSvgPoint(evt) {
+        const pt = svgEl.createSVGPoint();
+        pt.x = evt.clientX;
+        pt.y = evt.clientY;
+        return pt.matrixTransform(svgEl.getScreenCTM().inverse());
+      }
+      groupEl.addEventListener("pointerdown", e => {
+        dragging = true;
+        groupEl.setPointerCapture(e.pointerId);
+        startPt = getSvgPoint(e);
+        const st = getState();
+        orig = {x: st.x, y: st.y};
+      });
+      groupEl.addEventListener("pointermove", e => {
+        if (!dragging) return;
+        const p = getSvgPoint(e);
+        setState(orig.x + (p.x - startPt.x), orig.y + (p.y - startPt.y));
+        onUpdate();
+      });
+      groupEl.addEventListener("pointerup", () => { dragging = false; });
+      groupEl.addEventListener("pointercancel", () => { dragging = false; });
+    }
+
+    // --- 1.1 Line Segments ---
+    const lineState = {
+      selected: "CD",
+      CD: { x: 470, y: 140, rot: -35 },
+      EF: { x: 490, y: 290, rot: 25 }
+    };
+    const lineSvg = document.getElementById("lineSvg");
+    const lineCD = document.getElementById("lineCD");
+    const lineEF = document.getElementById("lineEF");
+    const lineRotSlider = document.getElementById("lineRotSlider");
+    const lineRotVal = document.getElementById("lineRotVal");
+
+    function renderLines() {
+      lineCD.setAttribute("transform", `translate(${lineState.CD.x}, ${lineState.CD.y}) rotate(${lineState.CD.rot})`);
+      lineEF.setAttribute("transform", `translate(${lineState.EF.x}, ${lineState.EF.y}) rotate(${lineState.EF.rot})`);
+      const cur = lineState[lineState.selected];
+      lineRotSlider.value = cur.rot;
+      lineRotVal.textContent = cur.rot + "°";
+    }
+    function selectLine(which) {
+      lineState.selected = which;
+      document.getElementById("selLineCD").classList.toggle("active-choice", which === "CD");
+      document.getElementById("selLineEF").classList.toggle("active-choice", which === "EF");
+      renderLines();
+    }
+    lineRotSlider.addEventListener("input", () => {
+      lineState[lineState.selected].rot = Number(lineRotSlider.value);
+      renderLines();
+    });
+    makeDraggable(lineSvg, lineCD, () => lineState.CD, (x,y) => { lineState.CD.x=x; lineState.CD.y=y; selectLine("CD"); }, renderLines);
+    makeDraggable(lineSvg, lineEF, () => lineState.EF, (x,y) => { lineState.EF.x=x; lineState.EF.y=y; selectLine("EF"); }, renderLines);
+    function toggleSummary(id, btn) {
+      const el = document.getElementById(id);
+      const shown = el.style.display !== "none";
+      el.style.display = shown ? "none" : "block";
+      btn.textContent = shown ? "ดูข้อสรุป " + id.replace("sum", "").replace(/(\d)(\d)/, "$1.$2") : "ซ่อนข้อสรุป";
+      if (!shown) playTone(660, 0.12);
+    }
+    function snapSelectedLine() {
+      if (lineState.selected === "CD") {
+        lineState.CD = { x: 220, y: 200, rot: 0 };
+        playTone(660, 0.15);
+      } else {
+        lineState.EF = { x: 220, y: 200, rot: 0 };
+        playTone(360, 0.15);
+      }
+      renderLines();
+    }
+    function resetLines() {
+      lineState.CD = { x: 470, y: 140, rot: -35 };
+      lineState.EF = { x: 490, y: 290, rot: 25 };
+      renderLines();
+    }
+
+    // --- 1.2 Angles ---
+    const angleState = { x: 460, y: 250, rot: 25 };
+    const angleSvg = document.getElementById("angleSvg");
+    const angleDEF = document.getElementById("angleDEF");
+    const angleRotSlider = document.getElementById("angleRotSlider");
+    const angleRotVal = document.getElementById("angleRotVal");
+    function renderAngle() {
+      angleDEF.setAttribute("transform", `translate(${angleState.x}, ${angleState.y}) rotate(${angleState.rot})`);
+      angleRotSlider.value = angleState.rot;
+      angleRotVal.textContent = angleState.rot + "°";
+    }
+    angleRotSlider.addEventListener("input", () => {
+      angleState.rot = Number(angleRotSlider.value);
+      renderAngle();
+    });
+    makeDraggable(angleSvg, angleDEF, () => angleState, (x,y) => { angleState.x=x; angleState.y=y; }, renderAngle);
+    function snapAngleDEF() {
+      angleState.x = 120; angleState.y = 260; angleState.rot = 0;
+      renderAngle();
+      playTone(660, 0.15);
+    }
+    function resetAngle() {
+      angleState.x = 460; angleState.y = 250; angleState.rot = 25;
+      renderAngle();
+    }
+
+    // --- Exercise 1 (Items 1-8) ---
+    const ex1Data = [
+      {
+        id: 1, title: "ข้อ 1: รูปตัว L (A และ B)",
+        desc: "รูป A และรูป B มีขนาดด้านเท่ากัน แต่หมุนวางคนละทิศ",
+        ans: "เท่ากันทุกประการ", ok: true, canAnim: "หมุน A ทับ B",
+        draw: () => `
+          <g id="ex1L_A" style="transition:transform 0.7s ease">
+            <path d="M 110,80 L 160,80 L 160,210 L 240,210 L 240,260 L 110,260 Z" fill="#fde68a" stroke="#1e3a5f" stroke-width="3"/>
+            <text x="135" y="238" font-size="22" font-weight="bold" fill="#1e3a5f">A</text>
+          </g>
+          <g>
+            <path d="M 380,80 L 510,80 L 510,260 L 460,260 L 460,130 L 380,130 Z" fill="rgba(147,197,253,0.65)" stroke="#1e3a5f" stroke-width="3"/>
+            <text x="485" y="130" font-size="22" font-weight="bold" fill="#1e3a5f">B</text>
+          </g>`,
+        anim: () => {
+          const el = document.getElementById("ex1L_A");
+          el.setAttribute("transform", "translate(270, 0) rotate(180 175 170)");
+        }
+      },
+      {
+        id: 2, title: "ข้อ 2: รูปห้าเหลี่ยม C และรูปหกเหลี่ยม D",
+        desc: "จำนวนด้านและจำนวนมุมไม่เท่ากัน (5 เหลี่ยม vs 6 เหลี่ยม)",
+        ans: "ไม่เท่ากันทุกประการ", ok: false,
+        draw: () => `
+          <polygon points="170,80 250,140 220,240 120,240 90,140" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>
+          <text x="170" y="175" text-anchor="middle" font-size="24" font-weight="bold" fill="#15803d">C</text>
+          <polygon points="410,90 500,90 545,165 500,240 410,240 365,165" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>
+          <text x="455" y="175" text-anchor="middle" font-size="24" font-weight="bold" fill="#15803d">D</text>`
+      },
+      {
+        id: 3, title: "ข้อ 3: วงกลม E และวงกลม F",
+        desc: "รูปร่างเหมือนกัน แต่รัศมีต่างกัน (วงเล็ก vs วงใหญ่)",
+        ans: "ไม่เท่ากันทุกประการ", ok: false,
+        draw: () => `
+          <circle cx="160" cy="180" r="55" fill="#bae6fd" stroke="#0369a1" stroke-width="3"/>
+          <text x="160" y="188" text-anchor="middle" font-size="24" font-weight="bold" fill="#0369a1">E</text>
+          <circle cx="430" cy="180" r="105" fill="#bae6fd" stroke="#0369a1" stroke-width="3"/>
+          <text x="430" y="188" text-anchor="middle" font-size="24" font-weight="bold" fill="#0369a1">F</text>`
+      },
+      {
+        id: 4, title: "ข้อ 4: สามเหลี่ยมมุมฉาก I และ J",
+        desc: "วางกลับหัวกัน และความยาวฐาน-ความสูงไม่เท่ากัน",
+        ans: "ไม่เท่ากันทุกประการ", ok: false,
+        draw: () => `
+          <polygon points="100,80 100,260 270,260" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>
+          <text x="155" y="215" font-size="24" font-weight="bold" fill="#15803d">I</text>
+          <polygon points="360,90 500,90 500,290" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>
+          <text x="455" y="160" font-size="24" font-weight="bold" fill="#15803d">J</text>`
+      },
+      {
+        id: 5, title: "ข้อ 5: สามเหลี่ยม K และสามเหลี่ยม L",
+        desc: "รูป K ขนาดเล็กกว่า รูป L ขนาดใหญ่กว่าชัดเจน",
+        ans: "ไม่เท่ากันทุกประการ", ok: false,
+        draw: () => `
+          <polygon points="80,210 210,120 260,210" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+          <text x="180" y="185" font-size="24" font-weight="bold" fill="#b45309">K</text>
+          <polygon points="290,260 470,130 560,260" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+          <text x="445" y="220" font-size="24" font-weight="bold" fill="#b45309">L</text>`
+      },
+      {
+        id: 6, title: "ข้อ 6: รูปสี่เหลี่ยม M และ N",
+        desc: "รูป M และ N เหมือนกันแบบสะท้อนกระจก ต้องพลิกรูปถึงจะทับกันสนิท",
+        ans: "เท่ากันทุกประการ", ok: true, canAnim: "พลิก M ทับ N",
+        draw: () => `
+          <g id="ex1MN_M" style="transition:transform 0.7s ease">
+            <polygon points="100,110 280,110 280,260 65,200" fill="#bfdbfe" stroke="#1e3a5f" stroke-width="3"/>
+            <text x="185" y="185" font-size="24" font-weight="bold" fill="#1e3a5f">M</text>
+          </g>
+          <polygon points="350,110 530,110 565,200 350,260" fill="rgba(191,219,254,0.65)" stroke="#1e3a5f" stroke-width="3"/>
+          <text x="435" y="185" font-size="24" font-weight="bold" fill="#1e3a5f">N</text>`,
+        anim: () => {
+          document.getElementById("ex1MN_M").setAttribute("transform", "translate(630, 0) scale(-1, 1)");
+        }
+      },
+      {
+        id: 7, title: "ข้อ 7: ส่วนของเส้นตรง AB (2 ซม.) และ CD (20 มม.)",
+        desc: "2 เซนติเมตร เท่ากับ 20 มิลลิเมตร พอดี! ดังนั้นยาวเท่ากัน",
+        ans: "เท่ากันทุกประการ", ok: true,
+        draw: () => `
+          <line x1="100" y1="180" x2="260" y2="180" stroke="#1e3a5f" stroke-width="5"/>
+          <circle cx="100" cy="180" r="6" fill="#1e3a5f"/><circle cx="260" cy="180" r="6" fill="#1e3a5f"/>
+          <text x="95" y="210" font-size="20" font-weight="bold">A</text>
+          <text x="255" y="210" font-size="20" font-weight="bold">B</text>
+          <text x="180" y="165" text-anchor="middle" font-size="20" font-weight="bold" fill="#dc2626">2 ซม.</text>
+
+          <line x1="410" y1="250" x2="470" y2="100" stroke="#1e3a5f" stroke-width="5"/>
+          <circle cx="410" cy="250" r="6" fill="#1e3a5f"/><circle cx="470" cy="100" r="6" fill="#1e3a5f"/>
+          <text x="385" y="260" font-size="20" font-weight="bold">C</text>
+          <text x="480" y="105" font-size="20" font-weight="bold">D</text>
+          <text x="475" y="190" font-size="20" font-weight="bold" fill="#dc2626">20 มม.</text>`
+      },
+      {
+        id: 8, title: "ข้อ 8: มุมฉาก A และมุมฉาก B",
+        desc: "ทั้งสองรูปมีสัญลักษณ์มุมฉาก (90°) เท่ากัน",
+        ans: "เท่ากันทุกประการ", ok: true,
+        draw: () => `
+          <polyline points="110,90 110,250 270,250" fill="none" stroke="#1e3a5f" stroke-width="4"/>
+          <rect x="110" y="220" width="30" height="30" fill="rgba(216,180,254,0.6)" stroke="#1e3a5f" stroke-width="2"/>
+          <text x="85" y="262" font-size="22" font-weight="bold">A</text>
+
+          <polyline points="350,210 460,100 570,210" fill="none" stroke="#1e3a5f" stroke-width="4"/>
+          <polygon points="460,100 481,121 460,142 439,121" fill="rgba(216,180,254,0.6)" stroke="#1e3a5f" stroke-width="2"/>
+          <text x="453" y="85" font-size="22" font-weight="bold">B</text>`
+      }
+    ];
+    let curEx1 = 0;
+    const ex1Pills = document.getElementById("ex1Pills");
+    ex1Data.forEach((item, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn btn-outline" + (idx === 0 ? " active-choice" : "");
+      b.textContent = "ข้อ " + item.id;
+      b.onclick = () => loadEx1(idx);
+      ex1Pills.appendChild(b);
+    });
+    function loadEx1(idx) {
+      curEx1 = idx;
+      const item = ex1Data[idx];
+      Array.from(ex1Pills.children).forEach((b, i) => b.classList.toggle("active-choice", i === idx));
+      document.getElementById("ex1Svg").innerHTML = item.draw();
+      document.getElementById("ex1Title").textContent = item.title;
+      document.getElementById("ex1Desc").textContent = item.desc;
+      const animRow = document.getElementById("ex1AnimRow");
+      animRow.innerHTML = "";
+      if (item.canAnim) {
+        const ab = document.createElement("button");
+        ab.type = "button";
+        ab.className = "btn btn-amber";
+        ab.textContent = item.canAnim;
+        ab.onclick = () => { item.anim(); playTone(580, 0.12); };
+        const rb = document.createElement("button");
+        rb.type = "button";
+        rb.className = "btn btn-outline";
+        rb.textContent = "รีเซ็ตภาพ";
+        rb.onclick = () => { document.getElementById("ex1Svg").innerHTML = item.draw(); };
+        animRow.appendChild(ab);
+        animRow.appendChild(rb);
+      }
+      const box = document.getElementById("ex1AnsBox");
+      box.className = "answer-pill " + (item.ok ? "ans-yes" : "ans-no");
+      box.textContent = item.ans;
+    }
+    function toggleEx1Ans() {
+      const box = document.getElementById("ex1AnsBox");
+      box.classList.toggle("show");
+      if (box.classList.contains("show")) playTone(660, 0.12);
+    }
+    loadEx1(0);
+
+    // --- 1.3 Triangles ---
+    function setTriMode(m) {
+      document.getElementById("triMode1").style.display = m === 1 ? "grid" : "none";
+      document.getElementById("triMode2").style.display = m === 2 ? "grid" : "none";
+      document.getElementById("btnTriMode1").classList.toggle("active-choice", m === 1);
+      document.getElementById("btnTriMode2").classList.toggle("active-choice", m === 2);
+    }
+    const triState = { x: 490, y: 210, rot: 25, flip: 1 };
+    const triSvg = document.getElementById("triSvg");
+    const triXYZ = document.getElementById("triXYZ");
+    const triRotSlider = document.getElementById("triRotSlider");
+    const triRotVal = document.getElementById("triRotVal");
+    function renderTri() {
+      triXYZ.setAttribute("transform", `translate(${triState.x}, ${triState.y}) rotate(${triState.rot}) scale(${triState.flip}, 1)`);
+      triRotSlider.value = triState.rot;
+      triRotVal.textContent = triState.rot + "°";
+    }
+    triRotSlider.addEventListener("input", () => {
+      triState.rot = Number(triRotSlider.value);
+      renderTri();
+    });
+    makeDraggable(triSvg, triXYZ, () => triState, (x,y) => { triState.x=x; triState.y=y; }, renderTri);
+    function flipTri() { triState.flip *= -1; renderTri(); playTone(480, 0.1); }
+    function snapTri() { triState.x = 190; triState.y = 220; triState.rot = 0; triState.flip = 1; renderTri(); playTone(660, 0.15); }
+    function resetTri() { triState.x = 490; triState.y = 210; triState.rot = 25; triState.flip = 1; renderTri(); }
+
+    // Build geometric angle arcs and side tick marks for Mode 2
+    const corrPts = { A: [55, 250], B: [285, 250], C: [105, 80] };
+    function makeArcPath(v, p1, p2, r) {
+      const a1 = Math.atan2(p1[1] - v[1], p1[0] - v[0]);
+      const a2 = Math.atan2(p2[1] - v[1], p2[0] - v[0]);
+      const x1 = v[0] + r * Math.cos(a1), y1 = v[1] + r * Math.sin(a1);
+      const x2 = v[0] + r * Math.cos(a2), y2 = v[1] + r * Math.sin(a2);
+      let diff = a2 - a1;
+      while (diff <= -Math.PI) diff += 2 * Math.PI;
+      while (diff > Math.PI) diff -= 2 * Math.PI;
+      const sweep = diff > 0 ? 1 : 0;
+      return `M ${v[0]} ${v[1]} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 0 ${sweep} ${x2.toFixed(1)} ${y2.toFixed(1)} Z`;
+    }
+    function makeArcStroke(v, p1, p2, r) {
+      const a1 = Math.atan2(p1[1] - v[1], p1[0] - v[0]);
+      const a2 = Math.atan2(p2[1] - v[1], p2[0] - v[0]);
+      const x1 = v[0] + r * Math.cos(a1), y1 = v[1] + r * Math.sin(a1);
+      const x2 = v[0] + r * Math.cos(a2), y2 = v[1] + r * Math.sin(a2);
+      let diff = a2 - a1;
+      while (diff <= -Math.PI) diff += 2 * Math.PI;
+      while (diff > Math.PI) diff -= 2 * Math.PI;
+      const sweep = diff > 0 ? 1 : 0;
+      return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 0 ${sweep} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    }
+    function makeTicks(p1, p2, count, color) {
+      const mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2;
+      const dx = p2[0] - p1[0], dy = p2[1] - p1[1];
+      const len = Math.hypot(dx, dy);
+      const ux = dx / len, uy = dy / len;
+      const nx = -uy * 8, ny = ux * 8;
+      let out = "";
+      for (let i = 0; i < count; i++) {
+        const off = (i - (count - 1) / 2) * 6;
+        const cx = mx + ux * off, cy = my + uy * off;
+        out += `<line x1="${(cx - nx).toFixed(1)}" y1="${(cy - ny).toFixed(1)}" x2="${(cx + nx).toFixed(1)}" y2="${(cy + ny).toFixed(1)}" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/>`;
+      }
+      return out;
+    }
+    function renderCorrMarks(step) {
+      const cols = { 1: "#dc2626", 2: "#2563eb", 3: "#16a34a" };
+      const fills = { 1: "rgba(220,38,38,0.22)", 2: "rgba(37,99,235,0.22)", 3: "rgba(22,163,74,0.22)" };
+      const show1 = step === 0 || step === 1;
+      const show2 = step === 0 || step === 2;
+      const show3 = step === 0 || step === 3;
+      let arcsHtml = "";
+      if (show1) {
+        arcsHtml += `<path d="${makeArcPath(corrPts.A, corrPts.C, corrPts.B, 34)}" fill="${fills[1]}"/>`;
+        arcsHtml += `<path d="${makeArcStroke(corrPts.A, corrPts.C, corrPts.B, 34)}" fill="none" stroke="${cols[1]}" stroke-width="3"/>`;
+        arcsHtml += `<text x="95" y="232" font-size="13" font-weight="bold" fill="${cols[1]}">74°</text>`;
+      }
+      if (show2) {
+        arcsHtml += `<path d="${makeArcPath(corrPts.B, corrPts.A, corrPts.C, 40)}" fill="${fills[2]}"/>`;
+        arcsHtml += `<path d="${makeArcStroke(corrPts.B, corrPts.A, corrPts.C, 34)}" fill="none" stroke="${cols[2]}" stroke-width="2.5"/>`;
+        arcsHtml += `<path d="${makeArcStroke(corrPts.B, corrPts.A, corrPts.C, 40)}" fill="none" stroke="${cols[2]}" stroke-width="2.5"/>`;
+        arcsHtml += `<text x="208" y="236" font-size="13" font-weight="bold" fill="${cols[2]}">43°</text>`;
+      }
+      if (show3) {
+        arcsHtml += `<path d="${makeArcPath(corrPts.C, corrPts.B, corrPts.A, 42)}" fill="${fills[3]}"/>`;
+        arcsHtml += `<path d="${makeArcStroke(corrPts.C, corrPts.B, corrPts.A, 32)}" fill="none" stroke="${cols[3]}" stroke-width="2.2"/>`;
+        arcsHtml += `<path d="${makeArcStroke(corrPts.C, corrPts.B, corrPts.A, 37)}" fill="none" stroke="${cols[3]}" stroke-width="2.2"/>`;
+        arcsHtml += `<path d="${makeArcStroke(corrPts.C, corrPts.B, corrPts.A, 42)}" fill="none" stroke="${cols[3]}" stroke-width="2.2"/>`;
+        arcsHtml += `<text x="98" y="142" font-size="13" font-weight="bold" fill="${cols[3]}">63°</text>`;
+      }
+      document.getElementById("arcsABC").innerHTML = arcsHtml;
+      document.getElementById("arcsDEF").innerHTML = arcsHtml;
+
+      let ticksHtml = "";
+      ticksHtml += makeTicks(corrPts.A, corrPts.B, 1, show3 ? cols[3] : "#475569");
+      ticksHtml += makeTicks(corrPts.B, corrPts.C, 2, show1 ? cols[1] : "#475569");
+      ticksHtml += makeTicks(corrPts.C, corrPts.A, 3, show2 ? cols[2] : "#475569");
+      document.getElementById("ticksABC").innerHTML = ticksHtml;
+      document.getElementById("ticksDEF").innerHTML = ticksHtml;
+    }
+
+    let corrOverlapped = false;
+    function toggleCorrOverlap() {
+      corrOverlapped = !corrOverlapped;
+      const g = document.getElementById("corrDEFGroup");
+      const btn = document.getElementById("btnCorrOverlap");
+      if (corrOverlapped) {
+        g.setAttribute("transform", "translate(0, 0) rotate(0, 148.33, 193.33)");
+        btn.textContent = "แยกวางคู่กัน";
+      } else {
+        g.setAttribute("transform", "translate(330, -15) rotate(-32, 148.33, 193.33)");
+        btn.textContent = "หมุนทาบให้ดู";
+      }
+      playTone(corrOverlapped ? 660 : 480, 0.14);
+    }
+
+    function highlightCorr(step) {
+      const cols = { 1: "#dc2626", 2: "#2563eb", 3: "#16a34a" };
+      ["A","B","C","D","E","F"].forEach(ch => {
+        document.getElementById("pt" + ch).setAttribute("fill", "#94a3b8");
+        document.getElementById("lbl" + ch).className = "";
+      });
+      ["sAB","sBC","sCA","sDE","sEF","sFD"].forEach(s => {
+        document.getElementById(s).setAttribute("stroke", "#334155");
+        document.getElementById(s).setAttribute("stroke-width", "4.5");
+      });
+      renderCorrMarks(step);
+      const detail = document.getElementById("corrDetailBox");
+      if (step === 1) {
+        ["A","D"].forEach(ch => { document.getElementById("pt"+ch).setAttribute("fill", cols[1]); document.getElementById("lbl"+ch).className="c1"; });
+        ["sAB","sCA","sDE","sFD"].forEach(s => { document.getElementById(s).setAttribute("stroke", cols[1]); document.getElementById(s).setAttribute("stroke-width", "5.5"); });
+        detail.innerHTML = `<span class="c1">คู่ที่ 1 (ตัวแรก A ↔ D):</span> มุม ∠C<b>A</b>B = ∠F<b>D</b>E (กาง 74° เท่ากัน)<br>ดูตัวอักษรตรงกลางเป็นจุดยอดมุม และดูด้านตรงข้ามมุม <b>BC = EF</b> (ขีด 2 ขีด)`;
+      } else if (step === 2) {
+        ["B","E"].forEach(ch => { document.getElementById("pt"+ch).setAttribute("fill", cols[2]); document.getElementById("lbl"+ch).className="c2"; });
+        ["sAB","sBC","sDE","sEF"].forEach(s => { document.getElementById(s).setAttribute("stroke", cols[2]); document.getElementById(s).setAttribute("stroke-width", "5.5"); });
+        detail.innerHTML = `<span class="c2">คู่ที่ 2 (ตัวกลาง B ↔ E):</span> มุม ∠A<b>B</b>C = ∠D<b>E</b>F (กาง 43° เท่ากัน)<br>ดูตัวอักษรตรงกลางเป็นจุดยอดมุม และดูด้านตรงข้ามมุม <b>CA = FD</b> (ขีด 3 ขีด)`;
+      } else if (step === 3) {
+        ["C","F"].forEach(ch => { document.getElementById("pt"+ch).setAttribute("fill", cols[3]); document.getElementById("lbl"+ch).className="c3"; });
+        ["sBC","sCA","sEF","sFD"].forEach(s => { document.getElementById(s).setAttribute("stroke", cols[3]); document.getElementById(s).setAttribute("stroke-width", "5.5"); });
+        detail.innerHTML = `<span class="c3">คู่ที่ 3 (ตัวท้าย C ↔ F):</span> มุม ∠B<b>C</b>A = ∠E<b>F</b>D (กาง 63° เท่ากัน)<br>ดูตัวอักษรตรงกลางเป็นจุดยอดมุม และดูด้านตรงข้ามมุม <b>AB = DE</b> (ขีด 1 ขีด)`;
+      } else {
+        document.getElementById("lblA").className="c1"; document.getElementById("lblD").className="c1";
+        document.getElementById("lblB").className="c2"; document.getElementById("lblE").className="c2";
+        document.getElementById("lblC").className="c3"; document.getElementById("lblF").className="c3";
+        document.getElementById("ptA").setAttribute("fill", cols[1]); document.getElementById("ptD").setAttribute("fill", cols[1]);
+        document.getElementById("ptB").setAttribute("fill", cols[2]); document.getElementById("ptE").setAttribute("fill", cols[2]);
+        document.getElementById("ptC").setAttribute("fill", cols[3]); document.getElementById("ptF").setAttribute("fill", cols[3]);
+        detail.innerHTML = `<b>มุมสมนัย (ดูจุดยอดตัวกลางและส่วนโค้งสีเดียวกัน):</b> ∠C<b>A</b>B = ∠F<b>D</b>E, ∠A<b>B</b>C = ∠D<b>E</b>F, ∠B<b>C</b>A = ∠E<b>F</b>D<br><b>ด้านสมนัย (ดูขีดบอกความยาวเท่า):</b> AB = DE, BC = EF, CA = FD`;
+      }
+      playTone(580, 0.1);
+    }
+    renderCorrMarks(0);
+
+    // --- Exercise 2 (Items 1-2 from Page 61) ---
+    const ex2Data = {
+      1: {
+        svg: `
+          <polygon points="70,260 280,260 150,110" fill="#fed7aa" stroke="#9a3412" stroke-width="3"/>
+          <text x="50" y="270" font-size="22" font-weight="bold">A</text>
+          <text x="290" y="270" font-size="22" font-weight="bold">B</text>
+          <text x="142" y="96" font-size="22" font-weight="bold">C</text>
+
+          <polygon points="390,70 390,280 540,280" fill="#d9f99d" stroke="#3f6212" stroke-width="3"/>
+          <text x="382" y="56" font-size="22" font-weight="bold">Y</text>
+          <text x="366" y="290" font-size="22" font-weight="bold">Z</text>
+          <text x="550" y="290" font-size="22" font-weight="bold">X</text>`,
+        cleanPairs: [
+          ["CB สมนัยกับ", "ZY"], ["∠CAB สมนัยกับ", "∠ZXY"],
+          ["AC สมนัยกับ", "XZ"], ["∠ABC สมนัยกับ", "∠XYZ"],
+          ["BA สมนัยกับ", "YX"], ["∠BCA สมนัยกับ", "∠YZX"]
+        ],
+        tip: "<b>ข้อ 1:</b> รูปขวาหมุนตั้งขึ้น! สังเกตมุมที่เท่ากัน A คู่ Z, B คู่ X, C คู่ Y (ΔABC ≅ ΔZXY)"
+      },
+      2: {
+        svg: `
+          <polygon points="100,180 340,70 460,180 340,290" fill="#bfdbfe" stroke="#1e3a5f" stroke-width="3"/>
+          <line x1="100" y1="180" x2="460" y2="180" stroke="#dc2626" stroke-width="4"/>
+          <text x="78" y="188" font-size="22" font-weight="bold">A</text>
+          <text x="470" y="188" font-size="22" font-weight="bold">B</text>
+          <text x="335" y="56" font-size="22" font-weight="bold">C</text>
+          <text x="335" y="316" font-size="22" font-weight="bold">D</text>
+          <text x="280" y="168" font-size="16" font-weight="bold" fill="#dc2626">ด้านร่วม AB</text>`,
+        cleanPairs: [
+          ["CB =", "DB"], ["∠CAB =", "∠DAB"],
+          ["AC =", "AD"], ["∠ABC =", "∠ABD"],
+          ["AB =", "AB"], ["∠BCA =", "∠BDA"]
+        ],
+        tip: "<b>ข้อ 2 (△ABC ≅ △ABD):</b> ด้าน <b>AB</b> (สีแดง) เป็นด้านร่วมของรูปบนและรูปล่าง จึงยาวเท่ากัน (AB = AB)"
+      }
+    };
+    let curEx2 = 1;
+    function setEx2Q(q) {
+      curEx2 = q;
+      document.getElementById("btnEx2Q1").classList.toggle("active-choice", q === 1);
+      document.getElementById("btnEx2Q2").classList.toggle("active-choice", q === 2);
+      const data = ex2Data[q];
+      document.getElementById("ex2Svg").innerHTML = data.svg;
+      document.getElementById("ex2Tip").innerHTML = data.tip;
+      const grid = document.getElementById("ex2FillGrid");
+      grid.innerHTML = "";
+      data.cleanPairs.forEach(([qText, aText]) => {
+        const item = document.createElement("div");
+        item.className = "fill-item";
+        item.innerHTML = `<span>${qText}</span><span class="fill-blank">?</span>`;
+        item.onclick = () => {
+          const b = item.querySelector(".fill-blank");
+          const rev = b.classList.toggle("revealed");
+          b.textContent = rev ? aText : "?";
+          if (rev) playTone(660, 0.1);
+        };
+        grid.appendChild(item);
+      });
+    }
+    function revealAllEx2(show) {
+      const data = ex2Data[curEx2];
+      document.querySelectorAll("#ex2FillGrid .fill-item").forEach((item, i) => {
+        const b = item.querySelector(".fill-blank");
+        b.classList.toggle("revealed", show);
+        b.textContent = show ? data.cleanPairs[i][1] : "?";
+      });
+      if (show) playTone(660, 0.15);
+    }
+    setEx2Q(1);
+  </script>
+</body>
+</html>
+```
